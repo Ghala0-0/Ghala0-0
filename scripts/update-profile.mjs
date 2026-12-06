@@ -390,28 +390,21 @@ async function main() {
     {
       file: "card-3.svg",
       side: "left",
+      title: "Sea Lantern",
+      subtitle: "Underwater 3D WebGL",
+      meta: seaLanternRepo
+        ? `${seaLanternRepo.language || "TypeScript"} · ★ ${seaLanternRepo.stargazers_count ?? 0}`
+        : `Three.js · GLSL · Live ↗`,
+      href: seaLanternRepo?.html_url || "https://sea-lantern.vercel.app",
+    },
+    {
+      file: "card-4.svg",
+      side: "right",
       title: "HabitFlow",
       subtitle: "Habit & Streak Tracker",
       meta: `${habitFlowRepo?.language || "PHP"} · ★ ${habitFlowRepo?.stargazers_count ?? 0}`,
       href: habitFlowRepo?.html_url || `https://github.com/${USERNAME}/HabitFlow`,
     },
-    seaLanternRepo
-      ? {
-          file: "card-4.svg",
-          side: "right",
-          title: "Sea Lantern",
-          subtitle: "Underwater 3D WebGL",
-          meta: `${seaLanternRepo.language || "TypeScript"} · ★ ${seaLanternRepo.stargazers_count ?? 0}`,
-          href: seaLanternRepo.html_url,
-        }
-      : {
-          file: "card-4.svg",
-          side: "right",
-          title: cs3081Repo?.name || "CS3081",
-          subtitle: "AI Coursework & Labs",
-          meta: `${cs3081Repo?.language || "Jupyter Notebook"} · ★ ${cs3081Repo?.stargazers_count ?? 0}`,
-          href: cs3081Repo?.html_url || `https://github.com/${USERNAME}/CS3081`,
-        },
   ];
 
   // Write generated seamless forest-green graphics
