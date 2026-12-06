@@ -372,8 +372,8 @@ async function main() {
       side: "left",
       title: "RoseForge",
       subtitle: "3D Studio & Portfolio",
-      meta: `Three.js · WebGL · Next.js`,
-      href: pagesRepo ? pagesRepo.html_url : `https://github.com/${USERNAME}`,
+      meta: `Three.js · Next.js · Live ↗`,
+      href: "https://ghala-v2-game-dev.vercel.app",
     },
     {
       file: "card-2.svg",
@@ -381,25 +381,25 @@ async function main() {
       title: "ZoneSense Lab",
       subtitle: "Digital Twin & HVAC",
       meta: `${zoneSenseRepo?.language || "Python"} · ★ ${zoneSenseRepo?.stargazers_count ?? 0} · Live ↗`,
-      href: zoneSenseRepo?.homepage || zoneSenseRepo?.html_url || "https://zone-sense-labs-ghala.vercel.app",
+      href: zoneSenseRepo?.homepage || "https://zone-sense-labs-ghala.vercel.app",
     },
     {
       file: "card-3.svg",
       side: "left",
-      title: "Artificial Intelligence",
-      subtitle: "AI & CS3081 Projects",
-      meta: `${aiRepo?.language || "Jupyter Notebook"} · ★ ${aiRepo?.stargazers_count ?? 0}`,
-      href: aiRepo ? aiRepo.html_url : `https://github.com/${USERNAME}?tab=repositories`,
+      title: "Sea Lantern",
+      subtitle: "Underwater 3D WebGL",
+      meta: `Three.js · GLSL · Live ↗`,
+      href: "https://sea-lantern.vercel.app",
     },
     {
       file: "card-4.svg",
       side: "right",
-      title: newestOtherRepo ? newestOtherRepo.name : "HabitFlow",
-      subtitle: newestOtherRepo?.description ? newestOtherRepo.description.slice(0, 28) : "Personal Projects & Labs",
+      title: newestOtherRepo ? newestOtherRepo.name : "Artificial Intelligence",
+      subtitle: newestOtherRepo?.description ? newestOtherRepo.description.slice(0, 28) : "AI & CS3081 Projects",
       meta: newestOtherRepo
         ? `${newestOtherRepo.language || "Repository"} · ★ ${newestOtherRepo.stargazers_count ?? 0}`
-        : `PHP 8.2 · MySQL · Chart.js`,
-      href: newestOtherRepo ? newestOtherRepo.html_url : `https://github.com/${USERNAME}?tab=repositories`,
+        : `${aiRepo?.language || "Jupyter Notebook"} · ★ ${aiRepo?.stargazers_count ?? 0}`,
+      href: newestOtherRepo ? newestOtherRepo.html_url : (aiRepo ? aiRepo.html_url : `https://github.com/${USERNAME}?tab=repositories`),
     },
   ];
 
@@ -411,7 +411,6 @@ async function main() {
   fs.writeFileSync(
     path.join(OUT_DIR, "growing-garden.svg"),
     buildGrowingGardenSvg({
-      days: contribDays,
       totalRepos: user.public_repos ?? publicRepos.length,
       totalStars,
       activeDays,
@@ -422,10 +421,10 @@ async function main() {
   // Build seamless visual garden HTML block (clickable cards with hover tooltips)
   const gardenBlock = [
     `<div align="center">`,
-    `  <img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /><br />`,
+    `  <a href="https://ghala-v2-game-dev.vercel.app" title="Visit Ghala's RoseForge Portfolio"><img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /></a><br />`,
     `  <a href="${cards[0].href}" title="Open ${cards[0].title}"><img src="./assets/generated/card-1.svg" alt="${cards[0].title}" width="50%" /></a><a href="${cards[1].href}" title="Open ${cards[1].title}"><img src="./assets/generated/card-2.svg" alt="${cards[1].title}" width="50%" /></a><br />`,
     `  <a href="${cards[2].href}" title="Open ${cards[2].title}"><img src="./assets/generated/card-3.svg" alt="${cards[2].title}" width="50%" /></a><a href="${cards[3].href}" title="Open ${cards[3].title}"><img src="./assets/generated/card-4.svg" alt="${cards[3].title}" width="50%" /></a><br />`,
-    `  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" />`,
+    `  <a href="https://github.com/${USERNAME}?tab=repositories" title="Browse all repositories"><img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" /></a>`,
     `</div>`,
   ].join("\n");
 

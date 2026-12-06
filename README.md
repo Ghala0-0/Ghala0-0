@@ -1,9 +1,9 @@
 <!-- AUTO-GARDEN:START -->
 <div align="center">
-  <img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /><br />
-  <a href="https://github.com/Ghala0-0/Ghala0-0.github.io" title="Open RoseForge"><img src="./assets/generated/card-1.svg" alt="RoseForge" width="50%" /></a><a href="https://zone-sense-labs-ghala.vercel.app" title="Open ZoneSense Lab"><img src="./assets/generated/card-2.svg" alt="ZoneSense Lab" width="50%" /></a><br />
-  <a href="https://github.com/Ghala0-0/CS3081Assignment3" title="Open Artificial Intelligence"><img src="./assets/generated/card-3.svg" alt="Artificial Intelligence" width="50%" /></a><a href="https://github.com/Ghala0-0/CS3081" title="Open CS3081"><img src="./assets/generated/card-4.svg" alt="CS3081" width="50%" /></a><br />
-  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" />
+  <a href="https://ghala-v2-game-dev.vercel.app" title="Visit Ghala's RoseForge Portfolio"><img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /></a><br />
+  <a href="https://ghala-v2-game-dev.vercel.app" title="Open RoseForge"><img src="./assets/generated/card-1.svg" alt="RoseForge" width="50%" /></a><a href="https://zone-sense-labs-ghala.vercel.app" title="Open ZoneSense Lab"><img src="./assets/generated/card-2.svg" alt="ZoneSense Lab" width="50%" /></a><br />
+  <a href="https://sea-lantern.vercel.app" title="Open Sea Lantern"><img src="./assets/generated/card-3.svg" alt="Sea Lantern" width="50%" /></a><a href="https://github.com/Ghala0-0/CS3081" title="Open CS3081"><img src="./assets/generated/card-4.svg" alt="CS3081" width="50%" /></a><br />
+  <a href="https://github.com/Ghala0-0?tab=repositories" title="Browse all repositories"><img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" /></a>
 </div>
 <!-- AUTO-GARDEN:END -->
 
