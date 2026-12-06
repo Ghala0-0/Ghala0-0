@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128" role="img" aria-label="Create with heart — Ghala botanical footer">
+  <defs>
+    <linearGradient id="ft-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1F18"/>
+      <stop offset="50%" stop-color="#142C23"/>
+      <stop offset="100%" stop-color="#0E1F18"/>
+    </linearGradient>
+    <linearGradient id="ft-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D6B483" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#E6C999" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#D6B483" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="ft-rose" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FCE5EB"/>
+      <stop offset="60%" stop-color="#F2B5C4"/>
+      <stop offset="100%" stop-color="#C8637D"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .serif { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="128" rx="16" fill="url(#ft-bg)"/>
+  <rect x="1" y="1" width="1198" height="126" rx="15" fill="none" stroke="#28503F" stroke-width="1.2"/>
+  <line x1="80" y1="22" x2="1120" y2="22" stroke="url(#ft-gold)" stroke-width="0.9"/>
+
+  <!-- Left & Right Botanical Vine Flourishes -->
+  <g transform="translate(88, 68)" opacity="0.8">
+    <path d="M0,18 C28,12 54,-4 86,-2 C108,0 124,10 144,4" fill="none" stroke="#3B725B" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="48" cy="2" rx="14" ry="5" fill="#2A5845" transform="rotate(-18 48 2)"/>
+    <ellipse cx="96" cy="4" rx="12" ry="4.5" fill="#3B725B" transform="rotate(14 96 4)"/>
+    <circle cx="24" cy="10" r="10" fill="#C8637D"/>
+    <circle cx="24" cy="9" r="7" fill="url(#ft-rose)"/>
+    <circle cx="24" cy="10" r="1.8" fill="#D6B483"/>
+  </g>
+
+  <g transform="translate(1112, 68) scale(-1, 1)" opacity="0.8">
+    <path d="M0,18 C28,12 54,-4 86,-2 C108,0 124,10 144,4" fill="none" stroke="#3B725B" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="48" cy="2" rx="14" ry="5" fill="#2A5845" transform="rotate(-18 48 2)"/>
+    <ellipse cx="96" cy="4" rx="12" ry="4.5" fill="#3B725B" transform="rotate(14 96 4)"/>
+    <circle cx="24" cy="10" r="10" fill="#C8637D"/>
+    <circle cx="24" cy="9" r="7" fill="url(#ft-rose)"/>
+    <circle cx="24" cy="10" r="1.8" fill="#D6B483"/>
+  </g>
+
+  <!-- Center Closing Typography -->
+  <text x="600" y="64" text-anchor="middle" class="serif" font-size="22" fill="#FAF3E8">Create with heart ♡</text>
+  <text x="600" y="92" text-anchor="middle" class="sans" font-size="12" letter-spacing="1.8" fill="#E8DBC8" opacity="0.85">
+    GHALA BIN SALIM · EFFAT UNIVERSITY · ROSEFORGE
+  </text>
+</svg>

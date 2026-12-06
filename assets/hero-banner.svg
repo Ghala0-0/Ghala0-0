@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 384" width="1200" height="384" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Ghala — Personal GitHub Profile</title>
+  <desc id="hero-desc">Botanical dark forest green header framed with blush-pink roses, swaying vines, and cream typography for Ghala, student at Effat University.</desc>
+
+  <defs>
+    <!-- Forest Green Velvet Backdrop -->
+    <linearGradient id="bg-forest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1F18"/>
+      <stop offset="50%" stop-color="#142C23"/>
+      <stop offset="100%" stop-color="#0C1B15"/>
+    </linearGradient>
+
+    <!-- Soft Radial Ambient Glow behind Title -->
+    <radialGradient id="ambient-glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#275240" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#142C23" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0E1F18" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rose Petal Gradients -->
+    <radialGradient id="petal-deep" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E592A7"/>
+      <stop offset="60%" stop-color="#C8637D"/>
+      <stop offset="100%" stop-color="#943D54"/>
+    </radialGradient>
+    <radialGradient id="petal-blush" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FCE5EB"/>
+      <stop offset="55%" stop-color="#F2B5C4"/>
+      <stop offset="100%" stop-color="#D87D95"/>
+    </radialGradient>
+    <radialGradient id="petal-soft" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFF4F7"/>
+      <stop offset="70%" stop-color="#F6C8D4"/>
+      <stop offset="100%" stop-color="#E0899F"/>
+    </radialGradient>
+
+    <!-- Leaf Gradients -->
+    <linearGradient id="leaf-main" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3E765E"/>
+      <stop offset="55%" stop-color="#264E3D"/>
+      <stop offset="100%" stop-color="#173327"/>
+    </linearGradient>
+    <linearGradient id="leaf-light" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2B5946"/>
+      <stop offset="100%" stop-color="#4F8D72"/>
+    </linearGradient>
+
+    <!-- Champagne Gold Filigree Gradient -->
+    <linearGradient id="gold-trim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A36B" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#E6C999" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C9A36B" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Reusable Detailed Blush Rose -->
+    <g id="rose-bloom">
+      <!-- Outer Petals -->
+      <ellipse cx="0" cy="-24" rx="22" ry="18" fill="url(#petal-deep)" transform="rotate(-8)"/>
+      <ellipse cx="22" cy="-8" rx="21" ry="17" fill="url(#petal-deep)" transform="rotate(56)"/>
+      <ellipse cx="14" cy="19" rx="22" ry="17" fill="url(#petal-deep)" transform="rotate(128)"/>
+      <ellipse cx="-16" cy="18" rx="21" ry="17" fill="url(#petal-deep)" transform="rotate(-132)"/>
+      <ellipse cx="-22" cy="-9" rx="21" ry="17" fill="url(#petal-deep)" transform="rotate(-62)"/>
+      <!-- Middle Petals -->
+      <ellipse cx="-2" cy="-14" rx="17" ry="14" fill="url(#petal-blush)" transform="rotate(14)"/>
+      <ellipse cx="14" cy="-2" rx="16" ry="13" fill="url(#petal-blush)" transform="rotate(84)"/>
+      <ellipse cx="7" cy="13" rx="16" ry="13" fill="url(#petal-blush)" transform="rotate(152)"/>
+      <ellipse cx="-12" cy="10" rx="16" ry="13" fill="url(#petal-blush)" transform="rotate(-118)"/>
+      <ellipse cx="-14" cy="-5" rx="16" ry="13" fill="url(#petal-blush)" transform="rotate(-44)"/>
+      <!-- Inner Spiral Petals -->
+      <path d="M-11,-3 C-10,-14 8,-15 11,-4 C14,6 2,13 -7,9 C-13,6 -12,-1 -5,-4 C1,-7 8,-2 6,4 C4,8 -3,7 -4,3" fill="url(#petal-soft)" stroke="#C8637D" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M-6,-2 C-5,-9 5,-9 6,-2 C7,4 0,7 -4,4 C-6,2 -5,-2 -1,-3 C2,-4 4,0 2,2" fill="#FCE5EB" stroke="#D87D95" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2.6" fill="#D6B483" opacity="0.85"/>
+    </g>
+
+    <!-- Reusable Rosebud -->
+    <g id="rose-bud">
+      <path d="M-9,10 C-12,-4 -4,-16 0,-18 C4,-16 12,-4 9,10 C4,14 -4,14 -9,10 Z" fill="url(#petal-blush)"/>
+      <path d="M-4,8 C-6,-2 0,-12 2,-14 C5,-10 7,-1 5,8 Z" fill="url(#petal-soft)"/>
+      <path d="M-11,10 C-6,15 6,15 11,10 C8,18 3,20 0,24 C-3,20 -8,18 -11,10 Z" fill="url(#leaf-main)"/>
+    </g>
+
+    <!-- Reusable Botanical Leaf -->
+    <g id="botanical-leaf">
+      <path d="M0,0 C14,-12 36,-10 52,0 C36,10 14,12 0,0 Z" fill="url(#leaf-main)"/>
+      <path d="M2,0 C18,-2 34,-1 48,0" stroke="#629F83" stroke-width="0.9" fill="none" opacity="0.65"/>
+      <path d="M14,-1 L22,-6 M24,-1 L33,-5 M16,1 L24,6 M26,1 L35,5" stroke="#629F83" stroke-width="0.6" opacity="0.45"/>
+    </g>
+
+    <!-- Clip Path for Rounded Card -->
+    <clipPath id="card-clip">
+      <rect x="0" y="0" width="1200" height="384" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sway-slow {
+      transform-origin: 120px 100px;
+      animation: gentleSway 7s ease-in-out infinite;
+    }
+    .sway-right {
+      transform-origin: 1080px 280px;
+      animation: gentleSwayAlt 8s ease-in-out infinite;
+    }
+    .petal-drift-1 {
+      animation: driftOne 11s ease-in-out infinite;
+    }
+    .petal-drift-2 {
+      animation: driftTwo 13s ease-in-out infinite;
+    }
+    .petal-drift-3 {
+      animation: driftThree 9.5s ease-in-out infinite;
+    }
+    .sparkle-pulse {
+      animation: pulseGlow 4.5s ease-in-out infinite;
+    }
+    .title-serif {
+      font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+      fill: #FAF3E8;
+    }
+    .subtitle-sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      fill: #E8DBC8;
+    }
+    .signature-italic {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      fill: #F2B5C4;
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    @keyframes gentleSwayAlt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-1.8deg); }
+    }
+    @keyframes driftOne {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.65; }
+      50% { transform: translate(18px, 14px) rotate(22deg); opacity: 0.95; }
+    }
+    @keyframes driftTwo {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.55; }
+      50% { transform: translate(-16px, 12px) rotate(-18deg); opacity: 0.9; }
+    }
+    @keyframes driftThree {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.5; }
+      50% { transform: translate(12px, -10px) rotate(16deg); opacity: 0.85; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sway-slow, .sway-right, .petal-drift-1, .petal-drift-2, .petal-drift-3, .sparkle-pulse {
+        animation: none;
+      }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <!-- Base Card -->
+    <rect x="0" y="0" width="1200" height="384" rx="20" fill="url(#bg-forest)"/>
+    <rect x="0" y="0" width="1200" height="384" rx="20" fill="url(#ambient-glow)"/>
+
+    <!-- Subtle Botanical Dot Texture -->
+    <g fill="#E6C999" opacity="0.16">
+      <circle cx="280" cy="72" r="1.5"/>
+      <circle cx="920" cy="72" r="1.5"/>
+      <circle cx="240" cy="312" r="1.5"/>
+      <circle cx="960" cy="312" r="1.5"/>
+      <circle cx="600" cy="48" r="2"/>
+      <circle cx="600" cy="336" r="2"/>
+    </g>
+
+    <!-- Ornate Double Botanical Border -->
+    <rect x="16" y="16" width="1168" height="352" rx="14" fill="none" stroke="url(#gold-trim)" stroke-width="1.2"/>
+    <rect x="24" y="24" width="1152" height="336" rx="10" fill="none" stroke="#2D5A47" stroke-width="1" stroke-dasharray="6 4"/>
+
+    <!-- Top-Left Creeping Vines & Rose Bouquet -->
+    <g class="sway-slow">
+      <!-- Vine Stems -->
+      <path d="M-10,160 C48,142 96,104 148,54 C194,10 264,28 320,14" fill="none" stroke="#366B55" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M24,250 C44,186 78,136 132,94 C180,58 232,62 284,40" fill="none" stroke="#295442" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M64,300 C56,246 72,196 108,154" fill="none" stroke="#2B5744" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- Leaves -->
+      <use href="#botanical-leaf" transform="translate(154, 48) rotate(-24) scale(1.15)"/>
+      <use href="#botanical-leaf" transform="translate(198, 44) rotate(12) scale(0.95)"/>
+      <use href="#botanical-leaf" transform="translate(116, 114) rotate(32) scale(1.2)"/>
+      <use href="#botanical-leaf" transform="translate(74, 152) rotate(68) scale(1.1)"/>
+      <use href="#botanical-leaf" transform="translate(52, 204) rotate(88) scale(0.95)"/>
+      <use href="#botanical-leaf" transform="translate(246, 36) rotate(-14) scale(0.8)"/>
+      <use href="#botanical-leaf" transform="translate(96, 56) rotate(-152) scale(1.05)"/>
+      <use href="#botanical-leaf" transform="translate(46, 116) rotate(-122) scale(0.95)"/>
+
+      <!-- Roses & Buds -->
+      <use href="#rose-bloom" transform="translate(92, 86) scale(1.18)"/>
+      <use href="#rose-bloom" transform="translate(168, 76) scale(0.82)"/>
+      <use href="#rose-bloom" transform="translate(64, 168) scale(0.76)"/>
+      <use href="#rose-bud" transform="translate(232, 46) rotate(58) scale(0.85)"/>
+      <use href="#rose-bud" transform="translate(88, 232) rotate(168) scale(0.75)"/>
+    </g>
+
+    <!-- Bottom-Right Creeping Vines & Rose Bouquet -->
+    <g class="sway-right">
+      <!-- Vine Stems -->
+      <path d="M1210,224 C1152,242 1104,280 1052,330 C1006,374 936,356 880,370" fill="none" stroke="#366B55" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M1176,134 C1156,198 1122,248 1068,290 C1020,326 968,322 916,344" fill="none" stroke="#295442" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M1136,84 C1144,138 1128,188 1092,230" fill="none" stroke="#2B5744" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- Leaves -->
+      <use href="#botanical-leaf" transform="translate(1046, 336) rotate(156) scale(1.15)"/>
+      <use href="#botanical-leaf" transform="translate(1002, 340) rotate(-168) scale(0.95)"/>
+      <use href="#botanical-leaf" transform="translate(1084, 270) rotate(-148) scale(1.2)"/>
+      <use href="#botanical-leaf" transform="translate(1126, 232) rotate(-112) scale(1.1)"/>
+      <use href="#botanical-leaf" transform="translate(1148, 180) rotate(-92) scale(0.95)"/>
+      <use href="#botanical-leaf" transform="translate(954, 348) rotate(166) scale(0.8)"/>
+      <use href="#botanical-leaf" transform="translate(1104, 328) rotate(28) scale(1.05)"/>
+      <use href="#botanical-leaf" transform="translate(1154, 268) rotate(58) scale(0.95)"/>
+
+      <!-- Roses & Buds -->
+      <use href="#rose-bloom" transform="translate(1108, 298) scale(1.18)"/>
+      <use href="#rose-bloom" transform="translate(1032, 308) scale(0.82)"/>
+      <use href="#rose-bloom" transform="translate(1136, 216) scale(0.76)"/>
+      <use href="#rose-bud" transform="translate(968, 338) rotate(-122) scale(0.85)"/>
+      <use href="#rose-bud" transform="translate(1112, 152) rotate(-12) scale(0.75)"/>
+    </g>
+
+    <!-- Delicate Top-Right & Bottom-Left Corner Sprigs -->
+    <g opacity="0.65">
+      <path d="M1152,48 C1116,52 1084,68 1064,96" fill="none" stroke="#366B55" stroke-width="1.4"/>
+      <use href="#botanical-leaf" transform="translate(1120, 56) rotate(148) scale(0.65)"/>
+      <use href="#rose-bud" transform="translate(1144, 54) rotate(-52) scale(0.58)"/>
+
+      <path d="M48,336 C84,332 116,316 136,288" fill="none" stroke="#366B55" stroke-width="1.4"/>
+      <use href="#botanical-leaf" transform="translate(80, 328) rotate(-32) scale(0.65)"/>
+      <use href="#rose-bud" transform="translate(56, 330) rotate(128) scale(0.58)"/>
+    </g>
+
+    <!-- Drifting Rose Petals & Ambient Sparkles -->
+    <g class="petal-drift-1">
+      <path d="M294,132 C300,124 312,126 310,136 C308,144 294,142 294,132 Z" fill="#F2B5C4" opacity="0.75"/>
+    </g>
+    <g class="petal-drift-2">
+      <path d="M904,124 C912,118 922,122 918,132 C914,138 902,134 904,124 Z" fill="#E0899F" opacity="0.7"/>
+    </g>
+    <g class="petal-drift-3">
+      <path d="M846,262 C852,256 862,258 859,266 C856,272 845,270 846,262 Z" fill="#F6C8D4" opacity="0.65"/>
+    </g>
+    <g class="sparkle-pulse" fill="#E6C999">
+      <path d="M360,96 L362,102 L368,104 L362,106 L360,112 L358,106 L352,104 L358,102 Z"/>
+      <path d="M840,88 L841.5,93 L846.5,94.5 L841.5,96 L840,101 L838.5,96 L833.5,94.5 L838.5,93 Z"/>
+      <path d="M332,276 L333.5,280 L337.5,281.5 L333.5,283 L332,287 L330.5,283 L326.5,281.5 L330.5,280 Z"/>
+    </g>
+
+    <!-- Eyebrow Pill -->
+    <g transform="translate(600, 86)">
+      <rect x="-136" y="-14" width="272" height="28" rx="14" fill="#1B3C2F" stroke="#D6B483" stroke-width="0.9" stroke-opacity="0.6"/>
+      <text x="0" y="4" text-anchor="middle" class="subtitle-sans" font-size="11.5" font-weight="600" letter-spacing="2.6" fill="#E6C999">EFFAT UNIVERSITY · ROSEFORGE</text>
+    </g>
+
+    <!-- Main Editorial Serif Name -->
+    <text x="600" y="192" text-anchor="middle" class="title-serif" font-size="82" font-weight="400" letter-spacing="4">Ghala</text>
+
+    <!-- Delicate Botanical Flourish Line under Name -->
+    <g transform="translate(600, 218)">
+      <line x1="-180" y1="0" x2="-22" y2="0" stroke="url(#gold-trim)" stroke-width="1"/>
+      <line x1="22" y1="0" x2="180" y2="0" stroke="url(#gold-trim)" stroke-width="1"/>
+      <circle cx="0" cy="0" r="4" fill="#F2B5C4"/>
+      <circle cx="-11" cy="0" r="1.8" fill="#D6B483"/>
+      <circle cx="11" cy="0" r="1.8" fill="#D6B483"/>
+    </g>
+
+    <!-- Role / Tagline -->
+    <text x="600" y="258" text-anchor="middle" class="subtitle-sans" font-size="18.5" font-weight="400" letter-spacing="0.6">
+      Frontend Development · Interactive 3D &amp; WebGL · Software Engineering
+    </text>
+
+    <!-- Personal Signature from Roseforge -->
+    <text x="600" y="302" text-anchor="middle" class="signature-italic" font-size="17" letter-spacing="1.2">
+      “Create with heart ♡”
+    </text>
+  </g>
+</svg>
