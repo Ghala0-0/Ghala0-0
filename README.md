@@ -4,6 +4,17 @@
 
 <br />
 
+<div align="center">
+  <a href="#-about-me"><b>About</b></a> &nbsp;·&nbsp;
+  <a href="#-latest-repositories-auto-updated"><b>Live Repos</b></a> &nbsp;·&nbsp;
+  <a href="#-interactive-portfolio-showcase"><b>Portfolio Showcase</b></a> &nbsp;·&nbsp;
+  <a href="#-languages--technologies"><b>Toolkit</b></a> &nbsp;·&nbsp;
+  <a href="#-verified-coursera-credentials-15"><b>15 Credentials</b></a> &nbsp;·&nbsp;
+  <a href="#-live-github-activity"><b>Live Activity</b></a>
+</div>
+
+<br />
+
 <!-- AUTO-METRICS:START -->
 <div align="center">
   <a href="https://github.com/Ghala0-0?tab=repositories">
@@ -11,11 +22,15 @@
   </a>
   &nbsp;
   <a href="https://github.com/Ghala0-0?tab=repositories">
-    <img src="https://img.shields.io/badge/Top%20Language-Jupyter%20Notebook-C8637D?style=for-the-badge&labelColor=0E1F18" alt="Top Language" />
+    <img src="https://img.shields.io/badge/Stars%20Earned-0-C8637D?style=for-the-badge&labelColor=0E1F18" alt="Total Stars Earned" />
   </a>
   &nbsp;
-  <a href="https://github.com/Ghala0-0?tab=stars">
-    <img src="https://img.shields.io/badge/Stars-0-1A3A2D?style=for-the-badge&labelColor=0E1F18" alt="Total Stars" />
+  <a href="https://github.com/Ghala0-0?tab=followers">
+    <img src="https://img.shields.io/badge/Followers-0-1A3A2D?style=for-the-badge&labelColor=0E1F18" alt="Followers" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Ghala0-0?tab=repositories">
+    <img src="https://img.shields.io/badge/Top%20Language-Jupyter%20Notebook-1A3A2D?style=for-the-badge&labelColor=0E1F18" alt="Top Language" />
   </a>
   &nbsp;
   <a href="https://zone-sense-labs-ghala.vercel.app">
@@ -49,7 +64,7 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br /><br />
       <sub>Human-supervised building environmental monitoring &amp; HVAC control platform with a 3-floor digital twin.</sub>
       <br /><br />
-      <code>Python</code> &nbsp;·&nbsp; <sub>Updated Nov 28, 2026</sub>
+      <code>Python</code> &nbsp;·&nbsp; <sub>★ 0</sub> &nbsp;·&nbsp; <sub>Updated Nov 28, 2026</sub>
       <br /><br />
     </td>
     <td width="50%" valign="top">
@@ -58,7 +73,7 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br /><br />
       <sub>Artificial Intelligence (CS3081) Assignment 3 notebooks and analysis.</sub>
       <br /><br />
-      <code>Jupyter Notebook</code> &nbsp;·&nbsp; <sub>Updated Nov 8, 2026</sub>
+      <code>Jupyter Notebook</code> &nbsp;·&nbsp; <sub>★ 0</sub> &nbsp;·&nbsp; <sub>Updated Nov 8, 2026</sub>
       <br /><br />
     </td>
   </tr>
@@ -69,7 +84,7 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br /><br />
       <sub>AI</sub>
       <br /><br />
-      <code>Jupyter Notebook</code> &nbsp;·&nbsp; <sub>Updated Nov 4, 2026</sub>
+      <code>Jupyter Notebook</code> &nbsp;·&nbsp; <sub>★ 0</sub> &nbsp;·&nbsp; <sub>Updated Nov 4, 2026</sub>
       <br /><br />
     </td>
     <td width="50%" valign="top">
@@ -78,7 +93,7 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br /><br />
       <sub>Artificial Intelligence (CS3081) project repository.</sub>
       <br /><br />
-      <code>Repository</code> &nbsp;·&nbsp; <sub>Updated Nov 4, 2026</sub>
+      <code>Repository</code> &nbsp;·&nbsp; <sub>★ 0</sub> &nbsp;·&nbsp; <sub>Updated Nov 4, 2026</sub>
       <br /><br />
     </td>
   </tr>
@@ -89,19 +104,35 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br /><br />
       <sub>Personal GitHub Pages web space.</sub>
       <br /><br />
-      <code>Repository</code> &nbsp;·&nbsp; <sub>Updated Sep 29, 2026</sub>
+      <code>Repository</code> &nbsp;·&nbsp; <sub>★ 0</sub> &nbsp;·&nbsp; <sub>Updated Sep 29, 2026</sub>
       <br /><br />
     </td>
     <td width="50%" valign="top"></td>
   </tr>
 </table>
 
-<div align="right"><sub>Auto-synced from GitHub API · Most recently pushed repositories appear here automatically.</sub></div>
+<details>
+  <summary><b>Browse Complete Repository Index (5 live repos)</b></summary>
+  <br />
+
+| Repository | Language | Stars | Last Push |
+| :--- | :---: | :---: | :---: |
+| [**ZoneSense-Labs-ghala-**](https://github.com/Ghala0-0/ZoneSense-Labs-ghala-) · [Live ↗](https://zone-sense-labs-ghala.vercel.app) | `Python` | ★ 0 | Nov 28, 2026 |
+| [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | `Jupyter Notebook` | ★ 0 | Nov 8, 2026 |
+| [**CS3081**](https://github.com/Ghala0-0/CS3081) | `Jupyter Notebook` | ★ 0 | Nov 4, 2026 |
+| [**CS3081_AI**](https://github.com/Ghala0-0/CS3081_AI) | `—` | ★ 0 | Nov 4, 2026 |
+| [**Ghala0-0.github.io**](https://github.com/Ghala0-0/Ghala0-0.github.io) | `—` | ★ 0 | Sep 29, 2026 |
+
+</details>
+
+<div align="right"><sub>Auto-synced from GitHub API every 4 hours · New repos, pushes, and stars appear automatically.</sub></div>
 <!-- AUTO-REPOS:END -->
 
 ---
 
-### ✿ Featured Portfolio Highlights
+### ✿ Interactive Portfolio Showcase
+
+Click any project drawer below to explore the architecture, highlights, and technical stack:
 
 <table>
   <tr>
@@ -109,19 +140,39 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br />
       <b>01 · HabitFlow</b> — <i>Full-Stack Web App</i>
       <br /><br />
-      <sub>Personal habit &amp; streak tracker turning daily intentions into lasting routines with an interactive 3D preview, one-tap check-ins, and 7-day Chart.js velocity analytics.</sub>
+      <sub>Turns small daily intentions into lasting routines with one-tap check-ins, streak tracking, and 7-day analytics.</sub>
       <br /><br />
-      <code>PHP 8.2</code> <code>MySQL</code> <code>JavaScript</code> <code>Chart.js</code> <code>HTML5 / CSS3</code>
+      <code>PHP 8.2</code> <code>MySQL</code> <code>JavaScript</code> <code>Chart.js</code>
       <br /><br />
+      <details>
+        <summary><b>Explore Case Study ▾</b></summary>
+        <br />
+        <ul>
+          <li>Designed <b>8 responsive views</b> with reusable buttons, forms, and Done/Missed status states.</li>
+          <li>Interactive <b>3D phone preview</b> and milestone ring mechanics on the editorial landing page.</li>
+          <li>Secured with <b>bcrypt hashing</b>, CSRF tokens, prepared statements, and idempotent daily upserts.</li>
+        </ul>
+      </details>
+      <br />
     </td>
     <td width="50%" valign="top">
       <br />
       <b>02 · ZoneSense Lab</b> — <a href="https://zone-sense-labs-ghala.vercel.app"><b>Live Demo ↗</b></a> · <a href="https://github.com/Ghala0-0/ZoneSense-Labs-ghala-"><b>Repo ↗</b></a>
       <br /><br />
-      <sub>Human-supervised building environmental monitoring &amp; HVAC control across 20 zones (80 sensor streams) with a 3-floor digital twin, energy analytics, and 4-layer modular architecture.</sub>
+      <sub>Human-supervised building environmental monitoring &amp; HVAC control with a 3-floor digital twin.</sub>
       <br /><br />
       <code>Python</code> <code>Flask</code> <code>SQLAlchemy</code> <code>Digital Twin</code>
       <br /><br />
+      <details>
+        <summary><b>Explore Case Study ▾</b></summary>
+        <br />
+        <ul>
+          <li>Tracks temperature, CO₂, humidity, and sound across <b>20 zones (80 sensor streams)</b>.</li>
+          <li>Built as a <b>4-layer modular monolith</b> using Strategy, Observer, and Adapter patterns.</li>
+          <li>Role-based Resident &amp; Technician workflows, what-if sandbox, and <b>12-month immutable audit log</b>.</li>
+        </ul>
+      </details>
+      <br />
     </td>
   </tr>
   <tr>
@@ -129,19 +180,39 @@ I’m drawn to thoughtful interface craft because small refinements in layout, f
       <br />
       <b>03 · Studio Lab (Roseforge)</b> — <i>Interactive 3D</i>
       <br /><br />
-      <sub>Interactive 3D portfolio room featuring a rigged Three.js character that waves and dances, day/night lighting transitions, and procedural animation blending.</sub>
+      <sub>An interactive 3D portfolio room with a rigged Three.js character that waves, dances, and responds to day/night lighting.</sub>
       <br /><br />
-      <code>Three.js</code> <code>WebGL</code> <code>Next.js</code> <code>TypeScript</code> <code>GSAP</code>
+      <code>Three.js</code> <code>WebGL</code> <code>Next.js</code> <code>TypeScript</code>
       <br /><br />
+      <details>
+        <summary><b>Explore Case Study ▾</b></summary>
+        <br />
+        <ul>
+          <li>Blends procedural greeting waves with recorded dance animation clips on a custom glTF rig.</li>
+          <li>Localized sleeve/wrist adjustment so clothing tracks natural arm motion.</li>
+          <li>Day &amp; night room transitions with reduced-motion accessibility parity.</li>
+        </ul>
+      </details>
+      <br />
     </td>
     <td width="50%" valign="top">
       <br />
       <b>04 · Networks, Algorithms &amp; WebGL</b> — <i>CS Coursework</i>
       <br /><br />
-      <sub><b>Smart Campus Net</b> (3-subnet RIP routing, DHCP/DNS, 0% packet loss), <b>Peak Reduction</b> (C++20 <code>O(n)</code> proof in 656 ms), and <b>Sea Lantern</b> (GLSL underwater 3D portfolio).</sub>
+      <sub>Enterprise routing simulations, linear-time C++20 algorithm proofs, and GLSL 3D web experiments.</sub>
       <br /><br />
-      <code>C++20</code> <code>Cisco Packet Tracer</code> <code>GLSL</code> <code>Jupyter</code>
+      <code>C++20</code> <code>Packet Tracer</code> <code>GLSL</code> <code>Jupyter</code>
       <br /><br />
+      <details>
+        <summary><b>Explore Case Studies ▾</b></summary>
+        <br />
+        <ul>
+          <li><b>Smart Campus Net:</b> 3 departmental /24 subnets routed via Cisco 1841 RIP with DHCP/DNS and <b>0% packet loss</b>.</li>
+          <li><b>Peak Reduction:</b> Reduced Rayyan’s Rectangles from TLE to <b>O(n)</b> C++20 passing in <b>656 ms</b>.</li>
+          <li><b>Sea Lantern:</b> Scroll-driven Three.js &amp; GLSL underwater 3D portfolio with curved comb-jelly previews.</li>
+        </ul>
+      </details>
+      <br />
     </td>
   </tr>
 </table>
@@ -235,6 +306,21 @@ All 15 certificates issued to **Ghala Bin Salim**, with direct verification link
 
 <br />
 
+<!-- AUTO-ACTIVITY:START -->
+<details open>
+  <summary><b>Recent Garden Activity (Live GitHub Feed)</b></summary>
+  <br />
+
+| Event | Date |
+| :--- | :---: |
+| ✿ Pushed **1** commit to [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | Nov 8, 2026 |
+| ✿ Created branch in [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | Nov 8, 2026 |
+
+</details>
+<!-- AUTO-ACTIVITY:END -->
+
+<br />
+
 <div align="center">
-  <sub>✿ &nbsp; <i>“Create with heart ♡”</i> &nbsp; · &nbsp; Ghala Bin Salim · Effat University &nbsp; ✿</sub>
+  <img src="./assets/footer-banner.jpg" alt="Create with heart — Ghala Bin Salim · Effat University" width="100%" />
 </div>

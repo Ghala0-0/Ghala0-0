@@ -28,7 +28,7 @@ async function ghFetch(endpoint) {
 }
 
 /**
- * Escape HTML special characters for safe Markdown/HTML table rendering.
+ * Escape HTML special characters for safe Markdown/HTML rendering.
  * @param {string} value
  */
 function escapeHtml(value) {
@@ -102,10 +102,43 @@ const FALLBACK_DESCRIPTIONS = {
     "Artificial Intelligence (CS3081) project repository.",
 };
 
+/**
+ * Summarize a GitHub public event into a clean one-line Markdown bullet.
+ * @param {any} ev
+ */
+function formatEvent(ev) {
+  const repoName = ev.repo?.name || "";
+  const repoUrl = `https://github.com/${repoName}`;
+  const shortRepo = repoName.replace(`${USERNAME}/`, "");
+  const date = formatDate(ev.created_at);
+
+  switch (ev.type) {
+    case "PushEvent": {
+      const count = ev.payload?.commits?.length || ev.payload?.size || 1;
+      return `| ✿ Pushed **${count}** ${count === 1 ? "commit" : "commits"} to [**${shortRepo}**](${repoUrl}) | ${date} |`;
+    }
+    case "CreateEvent": {
+      const refType = ev.payload?.ref_type || "repository";
+      return `| ✿ Created ${refType} in [**${shortRepo}**](${repoUrl}) | ${date} |`;
+    }
+    case "WatchEvent":
+      return `| ★ Starred [**${repoName}**](${repoUrl}) | ${date} |`;
+    case "PullRequestEvent":
+      return `| ✿ ${ev.payload?.action || "Updated"} pull request in [**${shortRepo}**](${repoUrl}) | ${date} |`;
+    case "IssuesEvent":
+      return `| ✿ ${ev.payload?.action || "Updated"} issue in [**${shortRepo}**](${repoUrl}) | ${date} |`;
+    case "ForkEvent":
+      return `| ✿ Forked [**${repoName}**](${repoUrl}) | ${date} |`;
+    default:
+      return null;
+  }
+}
+
 async function main() {
-  const [user, repos] = await Promise.all([
+  const [user, repos, events] = await Promise.all([
     ghFetch(`/users/${USERNAME}`),
     ghFetch(`/users/${USERNAME}/repos?sort=pushed&direction=desc&per_page=100&type=owner`),
+    ghFetch(`/users/${USERNAME}/events/public?per_page=30`).catch(() => []),
   ]);
 
   const publicRepos = repos.filter(
@@ -113,6 +146,7 @@ async function main() {
   );
 
   const totalStars = publicRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+  const followers = user.followers ?? 0;
 
   // Compute primary language tally across live repos
   const langCounts = new Map();
@@ -124,7 +158,7 @@ async function main() {
   const topLanguage =
     [...langCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "Python";
 
-  // 1. Build Live Metrics Strip
+  // 1. Live Metrics Strip (auto-updates stars, repos, followers, top language)
   const metricsBlock = [
     `<div align="center">`,
     `  <a href="https://github.com/${USERNAME}?tab=repositories">`,
@@ -132,11 +166,15 @@ async function main() {
     `  </a>`,
     `  &nbsp;`,
     `  <a href="https://github.com/${USERNAME}?tab=repositories">`,
-    `    <img src="${badge("Top Language", topLanguage, "C8637D")}" alt="Top Language" />`,
+    `    <img src="${badge("Stars Earned", String(totalStars), "C8637D")}" alt="Total Stars Earned" />`,
     `  </a>`,
     `  &nbsp;`,
-    `  <a href="https://github.com/${USERNAME}?tab=stars">`,
-    `    <img src="${badge("Stars", String(totalStars), "1A3A2D")}" alt="Total Stars" />`,
+    `  <a href="https://github.com/${USERNAME}?tab=followers">`,
+    `    <img src="${badge("Followers", String(followers), "1A3A2D")}" alt="Followers" />`,
+    `  </a>`,
+    `  &nbsp;`,
+    `  <a href="https://github.com/${USERNAME}?tab=repositories">`,
+    `    <img src="${badge("Top Language", topLanguage, "1A3A2D")}" alt="Top Language" />`,
     `  </a>`,
     `  &nbsp;`,
     `  <a href="https://zone-sense-labs-ghala.vercel.app">`,
@@ -145,7 +183,7 @@ async function main() {
     `</div>`,
   ].join("\n");
 
-  // 2. Build Live 2-Column Repositories Grid (up to 6 most recently pushed)
+  // 2. Live 2-Column Repositories Grid (top 6 most recently pushed) + expandable full directory
   const featuredRepos = publicRepos.slice(0, 6);
   const rows = [];
   for (let i = 0; i < featuredRepos.length; i += 2) {
@@ -164,7 +202,7 @@ async function main() {
         repo.homepage && repo.homepage.trim().startsWith("http")
           ? ` &nbsp;·&nbsp; <a href="${escapeHtml(repo.homepage.trim())}"><b>Live Demo ↗</b></a>`
           : "";
-      const starsText = repo.stargazers_count > 0 ? ` &nbsp;·&nbsp; ★ ${repo.stargazers_count}` : "";
+      const starsBadge = `★ ${repo.stargazers_count || 0}`;
 
       return [
         `    <td width="50%" valign="top">`,
@@ -173,7 +211,7 @@ async function main() {
         `      <br /><br />`,
         `      <sub>${desc}</sub>`,
         `      <br /><br />`,
-        `      ${lang}${starsText} &nbsp;·&nbsp; <sub>Updated ${updated}</sub>`,
+        `      ${lang} &nbsp;·&nbsp; <sub>${starsBadge}</sub> &nbsp;·&nbsp; <sub>Updated ${updated}</sub>`,
         `      <br /><br />`,
         `    </td>`,
       ].join("\n");
@@ -186,18 +224,46 @@ async function main() {
     rows.push(`  <tr>\n${cells.join("\n")}\n  </tr>`);
   }
 
+  const allRepoRows = publicRepos.map((repo) => {
+    const lang = repo.language || "—";
+    const stars = repo.stargazers_count || 0;
+    const updated = formatDate(repo.pushed_at || repo.updated_at);
+    const live =
+      repo.homepage && repo.homepage.trim().startsWith("http")
+        ? ` · [Live ↗](${repo.homepage.trim()})`
+        : "";
+    return `| [**${repo.name}**](${repo.html_url})${live} | \`${lang}\` | ★ ${stars} | ${updated} |`;
+  });
+
+  const extraDirectory =
+    publicRepos.length > 0
+      ? [
+          ``,
+          `<details>`,
+          `  <summary><b>Browse Complete Repository Index (${publicRepos.length} live repos)</b></summary>`,
+          `  <br />`,
+          ``,
+          `| Repository | Language | Stars | Last Push |`,
+          `| :--- | :---: | :---: | :---: |`,
+          ...allRepoRows,
+          ``,
+          `</details>`,
+        ].join("\n")
+      : "";
+
   const reposBlock =
     rows.length > 0
       ? [
           `<table>`,
           ...rows,
           `</table>`,
+          extraDirectory,
           ``,
-          `<div align="right"><sub>Auto-synced from GitHub API · Most recently pushed repositories appear here automatically.</sub></div>`,
+          `<div align="right"><sub>Auto-synced from GitHub API every 4 hours · New repos, pushes, and stars appear automatically.</sub></div>`,
         ].join("\n")
       : `_No public repositories yet — new pushes will appear here automatically._`;
 
-  // 3. Build Live Language Breakdown Table (100% reliable, zero third-party downtime)
+  // 3. Live Language Breakdown Table
   const totalTaggedRepos = [...langCounts.values()].reduce((a, b) => a + b, 0);
   const langRows = [...langCounts.entries()]
     .sort((a, b) => b[1] - a[1])
@@ -217,14 +283,42 @@ async function main() {
         ].join("\n")
       : `_Languages will appear automatically as repositories are pushed._`;
 
+  // 4. Interactive Live Recent Activity Feed
+  const activityLines = [];
+  const seen = new Set();
+  for (const ev of Array.isArray(events) ? events : []) {
+    const line = formatEvent(ev);
+    if (line && !seen.has(line)) {
+      seen.add(line);
+      activityLines.push(line);
+    }
+    if (activityLines.length >= 6) break;
+  }
+
+  const activityBlock =
+    activityLines.length > 0
+      ? [
+          `<details open>`,
+          `  <summary><b>Recent Garden Activity (Live GitHub Feed)</b></summary>`,
+          `  <br />`,
+          ``,
+          `| Event | Date |`,
+          `| :--- | :---: |`,
+          ...activityLines,
+          ``,
+          `</details>`,
+        ].join("\n")
+      : `_Recent pushes, stars, and new repositories will appear here automatically._`;
+
   const original = fs.readFileSync(README_PATH, "utf8");
   let updated = replaceSection(original, "AUTO-METRICS", metricsBlock);
   updated = replaceSection(updated, "AUTO-REPOS", reposBlock);
   updated = replaceSection(updated, "AUTO-LANGS", langsBlock);
+  updated = replaceSection(updated, "AUTO-ACTIVITY", activityBlock);
 
   if (updated !== original) {
     fs.writeFileSync(README_PATH, updated, "utf8");
-    console.log(`Updated README.md with ${featuredRepos.length} live repositories for ${USERNAME}.`);
+    console.log(`Updated README.md with ${publicRepos.length} live repos and ${activityLines.length} recent events for ${USERNAME}.`);
   } else {
     console.log("README.md is already up to date.");
   }

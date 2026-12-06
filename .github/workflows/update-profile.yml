@@ -2,8 +2,8 @@ name: Sync Floral GitHub Profile
 
 on:
   schedule:
-    # Automatically refresh every 6 hours so newly created/pushed repos appear automatically
-    - cron: "0 */6 * * *"
+    # Automatically refresh every 4 hours so new repos, pushes, and stars appear automatically
+    - cron: "0 */4 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Sync live repositories and metrics
+      - name: Sync live repositories, stars, languages, and activity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: Ghala0-0
@@ -39,5 +39,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "chore: auto-sync live repositories and profile stats"
+          git commit -m "chore: auto-sync live repositories, stars, and activity"
           git push
