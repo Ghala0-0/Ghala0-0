@@ -155,21 +155,26 @@ function buildHeaderSvg() {
   <line x1="48" y1="278" x2="792" y2="278" stroke="${THEME.divider}" stroke-width="1.5"/>
 
   <!-- Section: A little about me -->
-  <text x="420" y="330" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
+  <text x="420" y="324" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
     A little about me
   </text>
-  <text x="420" y="372" text-anchor="middle" class="font-main" font-size="21" font-weight="400" fill="${THEME.cream}">
+  <text x="420" y="362" text-anchor="middle" class="font-main" font-size="20" font-weight="400" fill="${THEME.cream}">
     Growing ideas into something beautiful through code.
   </text>
-  <text x="420" y="402" text-anchor="middle" class="font-main" font-size="16" font-weight="400" fill="${THEME.sage}">
-    Effat University · Frontend, Interactive 3D &amp; Software Engineering · “Create with heart ♡”
-  </text>
+
+  <!-- Portfolio Pill Button -->
+  <g transform="translate(420, 398)">
+    <rect x="-132" y="-18" width="264" height="36" rx="18" fill="${THEME.card}" stroke="${THEME.pink}" stroke-width="1.2"/>
+    <text x="0" y="5" text-anchor="middle" class="font-main" font-size="14.5" font-weight="600" fill="${THEME.pinkLight}">
+      ✿ Visit RoseForge Portfolio ↗
+    </text>
+  </g>
 
   <!-- Divider 2 -->
-  <line x1="48" y1="436" x2="792" y2="436" stroke="${THEME.divider}" stroke-width="1.5"/>
+  <line x1="48" y1="442" x2="792" y2="442" stroke="${THEME.divider}" stroke-width="1.5"/>
 
   <!-- Section Heading: My garden of projects -->
-  <text x="420" y="492" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
+  <text x="420" y="494" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
     My garden of projects
   </text>
 </svg>`;
@@ -357,51 +362,35 @@ async function main() {
   const totalStars = publicRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
   const activeDays = contribDays.filter((d) => d.level > 0).length;
 
-  // Match live repos to Ghala's 4 garden cards (and automatically surface brand-new repos!)
-  const findRepo = (pattern) => publicRepos.find((r) => pattern.test(r.name));
-  const zoneSenseRepo = findRepo(/zonesense/i);
-  const aiRepo = findRepo(/cs3081/i);
-  const pagesRepo = findRepo(/github\.io/i);
-  const newestOtherRepo = publicRepos.find(
-    (r) => r !== zoneSenseRepo && r !== aiRepo && r !== pagesRepo
-  );
+  const PORTFOLIO_URL = "https://roseforge-51wl3oe6s-ghala13.vercel.app/";
 
-  const cards = [
-    {
-      file: "card-1.svg",
-      side: "left",
-      title: "RoseForge",
-      subtitle: "3D Studio & Portfolio",
-      meta: `Three.js · Next.js · Live ↗`,
-      href: "https://ghala-v2-game-dev.vercel.app",
-    },
-    {
-      file: "card-2.svg",
-      side: "right",
-      title: "ZoneSense Lab",
-      subtitle: "Digital Twin & HVAC",
-      meta: `${zoneSenseRepo?.language || "Python"} · ★ ${zoneSenseRepo?.stargazers_count ?? 0} · Live ↗`,
-      href: zoneSenseRepo?.homepage || "https://zone-sense-labs-ghala.vercel.app",
-    },
-    {
-      file: "card-3.svg",
-      side: "left",
-      title: "Sea Lantern",
-      subtitle: "Underwater 3D WebGL",
-      meta: `Three.js · GLSL · Live ↗`,
-      href: "https://sea-lantern.vercel.app",
-    },
-    {
-      file: "card-4.svg",
-      side: "right",
-      title: newestOtherRepo ? newestOtherRepo.name : "Artificial Intelligence",
-      subtitle: newestOtherRepo?.description ? newestOtherRepo.description.slice(0, 28) : "AI & CS3081 Projects",
-      meta: newestOtherRepo
-        ? `${newestOtherRepo.language || "Repository"} · ★ ${newestOtherRepo.stargazers_count ?? 0}`
-        : `${aiRepo?.language || "Jupyter Notebook"} · ★ ${aiRepo?.stargazers_count ?? 0}`,
-      href: newestOtherRepo ? newestOtherRepo.html_url : (aiRepo ? aiRepo.html_url : `https://github.com/${USERNAME}?tab=repositories`),
-    },
-  ];
+  // Show ONLY Ghala's real GitHub repositories (skip empty github.io stub unless needed)
+  const repoPool = publicRepos.filter((r) => !/\.github\.io$/i.test(r.name));
+  const selectedRepos = (repoPool.length >= 4 ? repoPool : publicRepos).slice(0, 4);
+
+  const FALLBACK_SUBTITLES = {
+    "ZoneSense-Labs-ghala-": "Digital Twin & HVAC Platform",
+    CS3081Assignment3: "AI Assignment 3 · Notebooks",
+    CS3081: "Artificial Intelligence Coursework",
+    CS3081_AI: "Artificial Intelligence Project",
+    "Ghala0-0.github.io": "GitHub Pages Site",
+  };
+
+  const cards = selectedRepos.map((repo, idx) => {
+    const desc = (repo.description && repo.description.trim()) || FALLBACK_SUBTITLES[repo.name] || "GitHub Repository";
+    const subtitle = desc.length > 32 ? `${desc.slice(0, 31).trim()}…` : desc;
+    const lang = repo.language || "Repository";
+    const stars = repo.stargazers_count ?? 0;
+    const updated = formatDate(repo.pushed_at || repo.updated_at);
+    return {
+      file: `card-${idx + 1}.svg`,
+      side: idx % 2 === 0 ? "left" : "right",
+      title: repo.name,
+      subtitle,
+      meta: `${lang} · ★ ${stars} · ${updated}`,
+      href: repo.html_url,
+    };
+  });
 
   // Write generated seamless forest-green graphics
   fs.writeFileSync(path.join(OUT_DIR, "header-about.svg"), buildHeaderSvg(), "utf8");
@@ -418,12 +407,26 @@ async function main() {
     "utf8"
   );
 
-  // Build seamless visual garden HTML block (clickable cards with hover tooltips)
+  // Build seamless visual garden HTML block (header links to hosted RoseForge portfolio; each card links to its exact GitHub repo)
+  const cardRowsHtml = [];
+  for (let i = 0; i < cards.length; i += 2) {
+    const left = cards[i];
+    const right = cards[i + 1];
+    if (left && right) {
+      cardRowsHtml.push(
+        `  <a href="${left.href}" title="Open ${left.title} on GitHub"><img src="./assets/generated/${left.file}" alt="${left.title}" width="50%" /></a><a href="${right.href}" title="Open ${right.title} on GitHub"><img src="./assets/generated/${right.file}" alt="${right.title}" width="50%" /></a><br />`
+      );
+    } else if (left) {
+      cardRowsHtml.push(
+        `  <a href="${left.href}" title="Open ${left.title} on GitHub"><img src="./assets/generated/${left.file}" alt="${left.title}" width="50%" /></a><br />`
+      );
+    }
+  }
+
   const gardenBlock = [
     `<div align="center">`,
-    `  <a href="https://ghala-v2-game-dev.vercel.app" title="Visit Ghala's RoseForge Portfolio"><img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /></a><br />`,
-    `  <a href="${cards[0].href}" title="Open ${cards[0].title}"><img src="./assets/generated/card-1.svg" alt="${cards[0].title}" width="50%" /></a><a href="${cards[1].href}" title="Open ${cards[1].title}"><img src="./assets/generated/card-2.svg" alt="${cards[1].title}" width="50%" /></a><br />`,
-    `  <a href="${cards[2].href}" title="Open ${cards[2].title}"><img src="./assets/generated/card-3.svg" alt="${cards[2].title}" width="50%" /></a><a href="${cards[3].href}" title="Open ${cards[3].title}"><img src="./assets/generated/card-4.svg" alt="${cards[3].title}" width="50%" /></a><br />`,
+    `  <a href="${PORTFOLIO_URL}" title="Visit Ghala's RoseForge Portfolio"><img src="./assets/generated/header-about.svg" alt="Ghala — Visit RoseForge Portfolio" width="100%" /></a><br />`,
+    ...cardRowsHtml,
     `  <a href="https://github.com/${USERNAME}?tab=repositories" title="Browse all repositories"><img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" /></a>`,
     `</div>`,
   ].join("\n");

@@ -69,21 +69,26 @@
   <line x1="48" y1="278" x2="792" y2="278" stroke="#285541" stroke-width="1.5"/>
 
   <!-- Section: A little about me -->
-  <text x="420" y="330" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="#F4A7B9">
+  <text x="420" y="324" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="#F4A7B9">
     A little about me
   </text>
-  <text x="420" y="372" text-anchor="middle" class="font-main" font-size="21" font-weight="400" fill="#F5EFE6">
+  <text x="420" y="362" text-anchor="middle" class="font-main" font-size="20" font-weight="400" fill="#F5EFE6">
     Growing ideas into something beautiful through code.
   </text>
-  <text x="420" y="402" text-anchor="middle" class="font-main" font-size="16" font-weight="400" fill="#8CB89F">
-    Effat University · Frontend, Interactive 3D &amp; Software Engineering · “Create with heart ♡”
-  </text>
+
+  <!-- Portfolio Pill Button -->
+  <g transform="translate(420, 398)">
+    <rect x="-132" y="-18" width="264" height="36" rx="18" fill="#1B4332" stroke="#F4A7B9" stroke-width="1.2"/>
+    <text x="0" y="5" text-anchor="middle" class="font-main" font-size="14.5" font-weight="600" fill="#FBD0DB">
+      ✿ Visit RoseForge Portfolio ↗
+    </text>
+  </g>
 
   <!-- Divider 2 -->
-  <line x1="48" y1="436" x2="792" y2="436" stroke="#285541" stroke-width="1.5"/>
+  <line x1="48" y1="442" x2="792" y2="442" stroke="#285541" stroke-width="1.5"/>
 
   <!-- Section Heading: My garden of projects -->
-  <text x="420" y="492" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="#F4A7B9">
+  <text x="420" y="494" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="#F4A7B9">
     My garden of projects
   </text>
 </svg>

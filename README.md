@@ -1,8 +1,8 @@
 <!-- AUTO-GARDEN:START -->
 <div align="center">
-  <a href="https://ghala-v2-game-dev.vercel.app" title="Visit Ghala's RoseForge Portfolio"><img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /></a><br />
-  <a href="https://ghala-v2-game-dev.vercel.app" title="Open RoseForge"><img src="./assets/generated/card-1.svg" alt="RoseForge" width="50%" /></a><a href="https://zone-sense-labs-ghala.vercel.app" title="Open ZoneSense Lab"><img src="./assets/generated/card-2.svg" alt="ZoneSense Lab" width="50%" /></a><br />
-  <a href="https://sea-lantern.vercel.app" title="Open Sea Lantern"><img src="./assets/generated/card-3.svg" alt="Sea Lantern" width="50%" /></a><a href="https://github.com/Ghala0-0/CS3081" title="Open CS3081"><img src="./assets/generated/card-4.svg" alt="CS3081" width="50%" /></a><br />
+  <a href="https://roseforge-51wl3oe6s-ghala13.vercel.app/" title="Visit Ghala's RoseForge Portfolio"><img src="./assets/generated/header-about.svg" alt="Ghala — Visit RoseForge Portfolio" width="100%" /></a><br />
+  <a href="https://github.com/Ghala0-0/ZoneSense-Labs-ghala-" title="Open ZoneSense-Labs-ghala- on GitHub"><img src="./assets/generated/card-1.svg" alt="ZoneSense-Labs-ghala-" width="50%" /></a><a href="https://github.com/Ghala0-0/HabitFlow" title="Open HabitFlow on GitHub"><img src="./assets/generated/card-2.svg" alt="HabitFlow" width="50%" /></a><br />
+  <a href="https://github.com/Ghala0-0/CS3081Assignment3" title="Open CS3081Assignment3 on GitHub"><img src="./assets/generated/card-3.svg" alt="CS3081Assignment3" width="50%" /></a><a href="https://github.com/Ghala0-0/CS3081" title="Open CS3081 on GitHub"><img src="./assets/generated/card-4.svg" alt="CS3081" width="50%" /></a><br />
   <a href="https://github.com/Ghala0-0?tab=repositories" title="Browse all repositories"><img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" /></a>
 </div>
 <!-- AUTO-GARDEN:END -->
@@ -11,12 +11,13 @@
 
 <!-- AUTO-DIRECTORY:START -->
 <details>
-  <summary><b>✿ Explore All Live Repositories (5)</b></summary>
+  <summary><b>✿ Explore All Live Repositories (6)</b></summary>
   <br />
 
 | Repository | Language | Stars | Last Push |
 | :--- | :---: | :---: | :---: |
 | [**ZoneSense-Labs-ghala-**](https://github.com/Ghala0-0/ZoneSense-Labs-ghala-) · [Live ↗](https://zone-sense-labs-ghala.vercel.app) | `Python` | ★ 0 | Nov 28, 2026 |
+| [**HabitFlow**](https://github.com/Ghala0-0/HabitFlow) | `PHP` | ★ 0 | Nov 28, 2026 |
 | [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | `Jupyter Notebook` | ★ 0 | Nov 8, 2026 |
 | [**CS3081**](https://github.com/Ghala0-0/CS3081) | `Jupyter Notebook` | ★ 0 | Nov 4, 2026 |
 | [**CS3081_AI**](https://github.com/Ghala0-0/CS3081_AI) | `—` | ★ 0 | Nov 4, 2026 |
