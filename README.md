@@ -1,9 +1,9 @@
 <!-- AUTO-GARDEN:START -->
 <div align="center">
   <img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /><br />
-  <a href="https://github.com/Ghala0-0/Ghala0-0.github.io"><img src="./assets/generated/card-1.svg" alt="RoseForge" width="50%" /></a><a href="https://zone-sense-labs-ghala.vercel.app"><img src="./assets/generated/card-2.svg" alt="ZoneSense Lab" width="50%" /></a><br />
-  <a href="https://github.com/Ghala0-0/CS3081Assignment3"><img src="./assets/generated/card-3.svg" alt="Artificial Intelligence" width="50%" /></a><a href="https://github.com/Ghala0-0/CS3081"><img src="./assets/generated/card-4.svg" alt="CS3081" width="50%" /></a><br />
-  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Live contribution garden" width="100%" />
+  <a href="https://github.com/Ghala0-0/Ghala0-0.github.io" title="Open RoseForge"><img src="./assets/generated/card-1.svg" alt="RoseForge" width="50%" /></a><a href="https://zone-sense-labs-ghala.vercel.app" title="Open ZoneSense Lab"><img src="./assets/generated/card-2.svg" alt="ZoneSense Lab" width="50%" /></a><br />
+  <a href="https://github.com/Ghala0-0/CS3081Assignment3" title="Open Artificial Intelligence"><img src="./assets/generated/card-3.svg" alt="Artificial Intelligence" width="50%" /></a><a href="https://github.com/Ghala0-0/CS3081" title="Open CS3081"><img src="./assets/generated/card-4.svg" alt="CS3081" width="50%" /></a><br />
+  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" />
 </div>
 <!-- AUTO-GARDEN:END -->
 

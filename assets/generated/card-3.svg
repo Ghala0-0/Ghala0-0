@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="Artificial Intelligence — AI &amp; CS3081 Projects">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img" aria-label="Artificial Intelligence — AI &amp; CS3081 Projects">
   <style>
     .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   </style>
 
   <!-- Seamless Outer Canvas -->
-  <rect x="0" y="0" width="420" height="220" fill="#113224"/>
+  <rect x="0" y="0" width="420" height="236" fill="#113224"/>
 
   <!-- Lifted Forest Green Card -->
-  <rect x="36" y="12" width="372" height="196" rx="18" fill="#1B4332" stroke="#265943" stroke-width="1"/>
+  <rect x="36" y="12" width="372" height="212" rx="18" fill="#1B4332" stroke="#265943" stroke-width="1.2"/>
 
-  <!-- Cute Pink Line-Art Rosebud Icon (top-left, matching reference) -->
+  <!-- Cute Pink Line-Art Rosebud Icon (top-left) -->
   <g transform="translate(70, 48)" fill="none" stroke="#F4A7B9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="0" cy="-6" r="5"/>
     <circle cx="-6" cy="-1" r="4.5"/>
@@ -22,13 +22,19 @@
     <path d="M0,18 C7,18 10,13 8,11 C5,11 2,14 0,18 Z"/>
   </g>
 
+  <!-- Clickable Arrow Pill (top-right) -->
+  <g transform="translate(374, 44)">
+    <circle cx="0" cy="0" r="14" fill="#113224" stroke="#265943" stroke-width="1"/>
+    <path d="M-4,4 L4,-4 M-2,-4 H4 V2" fill="none" stroke="#F4A7B9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
   <!-- Card Title -->
-  <text x="60" y="114" class="font-main" font-size="25" font-weight="600" fill="#F5EFE6">Artificial</text>
-  <text x="60" y="144" class="font-main" font-size="25" font-weight="600" fill="#F5EFE6">Intelligence</text>
+  <text x="60" y="112" class="font-main" font-size="24" font-weight="600" fill="#F5EFE6">Artificial</text>
+  <text x="60" y="140" class="font-main" font-size="24" font-weight="600" fill="#F5EFE6">Intelligence</text>
 
   <!-- Subtitle -->
-  <text x="60" y="172" class="font-main" font-size="16" font-weight="400" fill="#8CB89F">AI &amp; CS3081 Projects</text>
+  <text x="60" y="170" class="font-main" font-size="15.5" font-weight="400" fill="#8CB89F">AI &amp; CS3081 Projects</text>
 
   <!-- Live Auto-Synced Metadata (language + stars) -->
-  <text x="60" y="194" class="font-main" font-size="13.5" font-weight="500" fill="#F4A7B9">Jupyter Notebook · ★ 0</text>
+  <text x="60" y="202" class="font-main" font-size="13.5" font-weight="500" fill="#F4A7B9">Jupyter Notebook · ★ 0</text>
 </svg>

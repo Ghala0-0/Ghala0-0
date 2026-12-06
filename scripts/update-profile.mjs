@@ -193,18 +193,18 @@ function buildProjectCardSvg({ title, subtitle, meta, side }) {
     line2 = words.slice(mid).join(" ");
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="${escXml(title)} — ${escXml(subtitle)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img" aria-label="${escXml(title)} — ${escXml(subtitle)}">
   <style>
     .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   </style>
 
   <!-- Seamless Outer Canvas -->
-  <rect x="0" y="0" width="420" height="220" fill="${THEME.canvas}"/>
+  <rect x="0" y="0" width="420" height="236" fill="${THEME.canvas}"/>
 
   <!-- Lifted Forest Green Card -->
-  <rect x="${padLeft}" y="12" width="${cardW}" height="196" rx="18" fill="${THEME.card}" stroke="${THEME.cardBorder}" stroke-width="1"/>
+  <rect x="${padLeft}" y="12" width="${cardW}" height="212" rx="18" fill="${THEME.card}" stroke="${THEME.cardBorder}" stroke-width="1.2"/>
 
-  <!-- Cute Pink Line-Art Rosebud Icon (top-left, matching reference) -->
+  <!-- Cute Pink Line-Art Rosebud Icon (top-left) -->
   <g transform="translate(${padLeft + 34}, 48)" fill="none" stroke="${THEME.pink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="0" cy="-6" r="5"/>
     <circle cx="-6" cy="-1" r="4.5"/>
@@ -217,15 +217,21 @@ function buildProjectCardSvg({ title, subtitle, meta, side }) {
     <path d="M0,18 C7,18 10,13 8,11 C5,11 2,14 0,18 Z"/>
   </g>
 
+  <!-- Clickable Arrow Pill (top-right) -->
+  <g transform="translate(${padLeft + cardW - 34}, 44)">
+    <circle cx="0" cy="0" r="14" fill="${THEME.canvas}" stroke="${THEME.cardBorder}" stroke-width="1"/>
+    <path d="M-4,4 L4,-4 M-2,-4 H4 V2" fill="none" stroke="${THEME.pink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
   <!-- Card Title -->
-  <text x="${padLeft + 24}" y="114" class="font-main" font-size="25" font-weight="600" fill="${THEME.cream}">${escXml(line1)}</text>
-  ${line2 ? `<text x="${padLeft + 24}" y="144" class="font-main" font-size="25" font-weight="600" fill="${THEME.cream}">${escXml(line2)}</text>` : ""}
+  <text x="${padLeft + 24}" y="112" class="font-main" font-size="24" font-weight="600" fill="${THEME.cream}">${escXml(line1)}</text>
+  ${line2 ? `<text x="${padLeft + 24}" y="140" class="font-main" font-size="24" font-weight="600" fill="${THEME.cream}">${escXml(line2)}</text>` : ""}
 
   <!-- Subtitle -->
-  <text x="${padLeft + 24}" y="${line2 ? 172 : 148}" class="font-main" font-size="16" font-weight="400" fill="${THEME.sage}">${escXml(subtitle)}</text>
+  <text x="${padLeft + 24}" y="${line2 ? 170 : 148}" class="font-main" font-size="15.5" font-weight="400" fill="${THEME.sage}">${escXml(subtitle)}</text>
 
   <!-- Live Auto-Synced Metadata (language + stars) -->
-  <text x="${padLeft + 24}" y="194" class="font-main" font-size="13.5" font-weight="500" fill="${THEME.pink}">${escXml(meta)}</text>
+  <text x="${padLeft + 24}" y="202" class="font-main" font-size="13.5" font-weight="500" fill="${THEME.pink}">${escXml(meta)}</text>
 </svg>`;
 }
 
@@ -413,13 +419,13 @@ async function main() {
     "utf8"
   );
 
-  // Build seamless visual garden HTML block (zero vertical gaps between top, 2x2 clickable cards, and bottom)
+  // Build seamless visual garden HTML block (clickable cards with hover tooltips)
   const gardenBlock = [
     `<div align="center">`,
     `  <img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /><br />`,
-    `  <a href="${cards[0].href}"><img src="./assets/generated/card-1.svg" alt="${cards[0].title}" width="50%" /></a><a href="${cards[1].href}"><img src="./assets/generated/card-2.svg" alt="${cards[1].title}" width="50%" /></a><br />`,
-    `  <a href="${cards[2].href}"><img src="./assets/generated/card-3.svg" alt="${cards[2].title}" width="50%" /></a><a href="${cards[3].href}"><img src="./assets/generated/card-4.svg" alt="${cards[3].title}" width="50%" /></a><br />`,
-    `  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Live contribution garden" width="100%" />`,
+    `  <a href="${cards[0].href}" title="Open ${cards[0].title}"><img src="./assets/generated/card-1.svg" alt="${cards[0].title}" width="50%" /></a><a href="${cards[1].href}" title="Open ${cards[1].title}"><img src="./assets/generated/card-2.svg" alt="${cards[1].title}" width="50%" /></a><br />`,
+    `  <a href="${cards[2].href}" title="Open ${cards[2].title}"><img src="./assets/generated/card-3.svg" alt="${cards[2].title}" width="50%" /></a><a href="${cards[3].href}" title="Open ${cards[3].title}"><img src="./assets/generated/card-4.svg" alt="${cards[3].title}" width="50%" /></a><br />`,
+    `  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Botanical toolkit and live stats" width="100%" />`,
     `</div>`,
   ].join("\n");
 
