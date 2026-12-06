@@ -364,33 +364,55 @@ async function main() {
 
   const PORTFOLIO_URL = "https://roseforge-51wl3oe6s-ghala13.vercel.app/";
 
-  // Show ONLY Ghala's real GitHub repositories (skip empty github.io stub unless needed)
-  const repoPool = publicRepos.filter((r) => !/\.github\.io$/i.test(r.name));
-  const selectedRepos = (repoPool.length >= 4 ? repoPool : publicRepos).slice(0, 4);
+  const findRepo = (pattern) => publicRepos.find((r) => pattern.test(r.name));
+  const zoneSenseRepo = findRepo(/zonesense/i);
+  const habitFlowRepo = findRepo(/habitflow/i);
+  const seaLanternRepo = findRepo(/sea[-_ ]?lantern/i);
+  const cs3081Repo = findRepo(/^cs3081$/i) || findRepo(/cs3081/i);
 
-  const FALLBACK_SUBTITLES = {
-    "ZoneSense-Labs-ghala-": "Digital Twin & HVAC Platform",
-    CS3081Assignment3: "AI Assignment 3 · Notebooks",
-    CS3081: "Artificial Intelligence Coursework",
-    CS3081_AI: "Artificial Intelligence Project",
-    "Ghala0-0.github.io": "GitHub Pages Site",
-  };
-
-  const cards = selectedRepos.map((repo, idx) => {
-    const desc = (repo.description && repo.description.trim()) || FALLBACK_SUBTITLES[repo.name] || "GitHub Repository";
-    const subtitle = desc.length > 32 ? `${desc.slice(0, 31).trim()}…` : desc;
-    const lang = repo.language || "Repository";
-    const stars = repo.stargazers_count ?? 0;
-    const updated = formatDate(repo.pushed_at || repo.updated_at);
-    return {
-      file: `card-${idx + 1}.svg`,
-      side: idx % 2 === 0 ? "left" : "right",
-      title: repo.name,
-      subtitle,
-      meta: `${lang} · ★ ${stars} · ${updated}`,
-      href: repo.html_url,
-    };
-  });
+  const cards = [
+    {
+      file: "card-1.svg",
+      side: "left",
+      title: "RoseForge",
+      subtitle: "3D Studio & Portfolio",
+      meta: `Three.js · Next.js · Live ↗`,
+      href: PORTFOLIO_URL,
+    },
+    {
+      file: "card-2.svg",
+      side: "right",
+      title: "ZoneSense Lab",
+      subtitle: "Digital Twin & HVAC",
+      meta: `${zoneSenseRepo?.language || "Python"} · ★ ${zoneSenseRepo?.stargazers_count ?? 0}`,
+      href: zoneSenseRepo?.html_url || `https://github.com/${USERNAME}/ZoneSense-Labs-ghala-`,
+    },
+    {
+      file: "card-3.svg",
+      side: "left",
+      title: "HabitFlow",
+      subtitle: "Habit & Streak Tracker",
+      meta: `${habitFlowRepo?.language || "PHP"} · ★ ${habitFlowRepo?.stargazers_count ?? 0}`,
+      href: habitFlowRepo?.html_url || `https://github.com/${USERNAME}/HabitFlow`,
+    },
+    seaLanternRepo
+      ? {
+          file: "card-4.svg",
+          side: "right",
+          title: "Sea Lantern",
+          subtitle: "Underwater 3D WebGL",
+          meta: `${seaLanternRepo.language || "TypeScript"} · ★ ${seaLanternRepo.stargazers_count ?? 0}`,
+          href: seaLanternRepo.html_url,
+        }
+      : {
+          file: "card-4.svg",
+          side: "right",
+          title: cs3081Repo?.name || "CS3081",
+          subtitle: "AI Coursework & Labs",
+          meta: `${cs3081Repo?.language || "Jupyter Notebook"} · ★ ${cs3081Repo?.stargazers_count ?? 0}`,
+          href: cs3081Repo?.html_url || `https://github.com/${USERNAME}/CS3081`,
+        },
+  ];
 
   // Write generated seamless forest-green graphics
   fs.writeFileSync(path.join(OUT_DIR, "header-about.svg"), buildHeaderSvg(), "utf8");
