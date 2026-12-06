@@ -221,16 +221,17 @@ All 15 certificates issued to **Ghala Bin Salim**, with direct verification link
 ### ✿ Live GitHub Activity
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Ghala0-0&show_icons=true&bg_color=0f221a&title_color=f2b5c4&text_color=faf3e8&icon_color=d6b483&border_color=2a5342&border_radius=14&hide_rank=true" alt="Ghala0-0 GitHub Statistics" height="176" />
-  &nbsp;
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Ghala0-0&background=0f221a&border=2a5342&border_radius=14&ring=f2b5c4&fire=e0899f&currStreakLabel=d6b483&sideLabels=e8dbc8&currStreakNum=faf3e8&sideNums=faf3e8&dates=a8c2b6" alt="Ghala0-0 GitHub Streak" height="176" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Ghala0-0&background=0f221a&border=2a5342&border_radius=14&ring=f2b5c4&fire=e0899f&currStreakLabel=d6b483&sideLabels=e8dbc8&currStreakNum=faf3e8&sideNums=faf3e8&dates=a8c2b6" alt="Ghala0-0 GitHub Streak" />
 </div>
 
 <br />
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Ghala0-0&bg_color=0f221a&color=faf3e8&line=f2b5c4&point=d6b483&area=true&area_color=1e4535&hide_border=false&custom_title=Ghala's%20Contribution%20Garden" alt="Ghala0-0 Contribution Graph" width="100%" />
-</div>
+<!-- AUTO-LANGS:START -->
+| Language | Distribution | Share |
+| :--- | :--- | :---: |
+| **Jupyter Notebook** | `█████████████░░░░░░░` | 67% (2 repos) |
+| **Python** | `███████░░░░░░░░░░░░░` | 33% (1 repo) |
+<!-- AUTO-LANGS:END -->
 
 <br />
 

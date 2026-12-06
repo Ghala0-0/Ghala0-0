@@ -197,9 +197,30 @@ async function main() {
         ].join("\n")
       : `_No public repositories yet — new pushes will appear here automatically._`;
 
+  // 3. Build Live Language Breakdown Table (100% reliable, zero third-party downtime)
+  const totalTaggedRepos = [...langCounts.values()].reduce((a, b) => a + b, 0);
+  const langRows = [...langCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([lang, count]) => {
+      const pct = totalTaggedRepos > 0 ? Math.round((count / totalTaggedRepos) * 100) : 0;
+      const filled = Math.max(1, Math.round(pct / 5));
+      const bar = "█".repeat(filled) + "░".repeat(Math.max(0, 20 - filled));
+      return `| **${lang}** | \`${bar}\` | ${pct}% (${count} ${count === 1 ? "repo" : "repos"}) |`;
+    });
+
+  const langsBlock =
+    langRows.length > 0
+      ? [
+          `| Language | Distribution | Share |`,
+          `| :--- | :--- | :---: |`,
+          ...langRows,
+        ].join("\n")
+      : `_Languages will appear automatically as repositories are pushed._`;
+
   const original = fs.readFileSync(README_PATH, "utf8");
   let updated = replaceSection(original, "AUTO-METRICS", metricsBlock);
   updated = replaceSection(updated, "AUTO-REPOS", reposBlock);
+  updated = replaceSection(updated, "AUTO-LANGS", langsBlock);
 
   if (updated !== original) {
     fs.writeFileSync(README_PATH, updated, "utf8");
