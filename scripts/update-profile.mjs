@@ -230,78 +230,73 @@ function buildProjectCardSvg({ title, subtitle, meta, side }) {
 }
 
 /**
- * Render the "Growing every day" live pink-and-emerald contribution mosaic matching Screenshot 2.
+ * Render the "Growing every day" honest Botanical Toolkit & Live Garden Summary panel.
  */
-function buildGrowingGardenSvg({ days, totalRepos, totalStars, activeDays }) {
-  const cols = 38;
-  const rows = 7;
-  const cell = 15;
-  const gap = 5;
-  const gridW = cols * (cell + gap) - gap;
-  const startX = Math.round((840 - gridW) / 2);
-  const startY = 92;
+function buildGrowingGardenSvg({ totalRepos, totalStars, activeDays }) {
+  const row1 = ["TypeScript", "Python", "C++20", "PHP 8.2", "HTML5 / CSS3", "SQL"];
+  const row2 = ["Next.js", "Three.js", "WebGL", "Flask", "MySQL", "Jupyter"];
 
-  // Map the most recent cols*rows days from real GitHub data
-  const recent = days.slice(-(cols * rows));
-  const rects = [];
+  const renderPillRow = (items, y) => {
+    const gap = 12;
+    const widths = items.map((t) => Math.max(82, t.length * 9 + 34));
+    const totalW = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
+    let x = Math.round((840 - totalW) / 2);
 
-  for (let c = 0; c < cols; c++) {
-    for (let r = 0; r < rows; r++) {
-      const idx = c * rows + r;
-      const realDay = recent[idx];
-      const level = realDay ? realDay.level : 0;
+    return items
+      .map((label, i) => {
+        const w = widths[i];
+        const cx = x + w / 2;
+        const pill = [
+          `<g>`,
+          `  <rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="${THEME.card}" stroke="${THEME.cardBorder}" stroke-width="1.2"/>`,
+          `  <circle cx="${x + 15}" cy="${y + 17}" r="3.2" fill="${i % 2 === 0 ? THEME.pink : THEME.vine}"/>`,
+          `  <text x="${cx + 5}" y="${y + 22}" text-anchor="middle" class="font-main" font-size="14" font-weight="500" fill="${THEME.cream}">${escXml(label)}</text>`,
+          `</g>`,
+        ].join("\n    ");
+        x += w + gap;
+        return pill;
+      })
+      .join("\n    ");
+  };
 
-      // Subtle botanical floral vine wave across the garden + real live commits illuminated in bright blush pink
-      const wave1 = Math.sin(c * 0.42 + r * 0.55);
-      const wave2 = Math.cos(c * 0.28 - r * 0.72);
-      const isPetal = wave1 + wave2 > 0.78;
-      const isLeaf = !isPetal && wave1 + wave2 > 0.22;
-
-      let fill = THEME.gridEmpty;
-      if (level >= 3) {
-        fill = THEME.pinkLight; // Real high-activity commit day
-      } else if (level >= 1) {
-        fill = THEME.pink; // Real commit day
-      } else if (isPetal) {
-        fill = wave1 > 0.55 ? THEME.pink : THEME.pinkDeep;
-      } else if (isLeaf) {
-        fill = THEME.gridSage;
-      } else if ((c + r) % 3 === 0) {
-        fill = THEME.gridVine;
-      }
-
-      const x = startX + c * (cell + gap);
-      const y = startY + r * (cell + gap);
-      rects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3.5" fill="${fill}"/>`);
-    }
-  }
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" role="img" aria-label="Growing every day — Every contribution is a little more growth">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-label="Growing every day — Skills, credentials, and live GitHub garden">
   <style>
     .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   </style>
 
   <!-- Seamless Forest Green Canvas (rounded bottom corners) -->
-  <path d="M0,0 H840 V296 A24,24 0 0 1 816,320 H24 A24,24 0 0 1 0,296 Z" fill="${THEME.canvas}"/>
+  <path d="M0,0 H840 V286 A24,24 0 0 1 816,310 H24 A24,24 0 0 1 0,286 Z" fill="${THEME.canvas}"/>
+
+  <!-- Subtle Divider -->
+  <line x1="48" y1="16" x2="792" y2="16" stroke="${THEME.divider}" stroke-width="1.5"/>
 
   <!-- Heading -->
-  <text x="420" y="58" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
+  <text x="420" y="68" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
     Growing every day
   </text>
 
-  <!-- Botanical Contribution Mosaic -->
+  <!-- Honest Botanical Toolkit Pills -->
   <g>
-    ${rects.join("\n    ")}
+    ${renderPillRow(row1, 96)}
+    ${renderPillRow(row2, 144)}
   </g>
 
-  <!-- Caption -->
-  <text x="420" y="268" text-anchor="middle" class="font-main" font-size="18.5" font-weight="400" fill="${THEME.sage}">
-    Every contribution is a little more growth.
-  </text>
+  <!-- Delicate Botanical Rose & Vine Flourish -->
+  <g transform="translate(420, 212)">
+    <line x1="-220" y1="0" x2="-28" y2="0" stroke="${THEME.divider}" stroke-width="1.5"/>
+    <line x1="28" y1="0" x2="220" y2="0" stroke="${THEME.divider}" stroke-width="1.5"/>
+    <path d="M-24,0 C-18,-8 -10,-7 -6,0 C-10,7 -18,8 -24,0 Z" fill="${THEME.vine}"/>
+    <path d="M24,0 C18,-8 10,-7 6,0 C10,7 18,8 24,0 Z" fill="${THEME.vine}"/>
+    <circle cx="0" cy="0" r="8" fill="${THEME.pink}"/>
+    <path d="M-3,-1 C-3,-4 3,-4 3,-1 C4,2 0,4 -2,2" fill="none" stroke="#FFF1F5" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
 
-  <!-- Live Auto-Synced Stats Line -->
-  <text x="420" y="298" text-anchor="middle" class="font-main" font-size="13.5" font-weight="500" fill="${THEME.pink}" opacity="0.9">
-    ✿ ${totalRepos} public repos · ★ ${totalStars} stars · ${activeDays} active days synced live ✿
+  <!-- Honest Caption & Live Auto-Synced Stats -->
+  <text x="420" y="252" text-anchor="middle" class="font-main" font-size="18" font-weight="400" fill="${THEME.cream}">
+    Every project is a little more growth.
+  </text>
+  <text x="420" y="282" text-anchor="middle" class="font-main" font-size="14" font-weight="500" fill="${THEME.sage}">
+    ✿ ${totalRepos} public repos · ★ ${totalStars} stars · 15 Coursera credentials · ${activeDays} active days ✿
   </text>
 </svg>`;
 }
