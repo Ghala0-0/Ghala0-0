@@ -3,15 +3,52 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const README_PATH = path.resolve(__dirname, "..", "README.md");
+const ROOT_DIR = path.resolve(__dirname, "..");
+const README_PATH = path.join(ROOT_DIR, "README.md");
+const OUT_DIR = path.join(ROOT_DIR, "assets", "generated");
 
 const USERNAME = process.env.GITHUB_USERNAME || "Ghala0-0";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 
-/**
- * Fetch JSON from GitHub REST API with optional bearer token.
- * @param {string} endpoint
- */
+// Exact botanical palette from the reference design
+const THEME = {
+  canvas: "#113224",
+  card: "#1B4332",
+  cardBorder: "#265943",
+  divider: "#285541",
+  pink: "#F4A7B9",
+  pinkLight: "#FBD0DB",
+  pinkDeep: "#E689A2",
+  cream: "#F5EFE6",
+  sage: "#8CB89F",
+  vine: "#7EC892",
+  vineDark: "#4B9466",
+  gridEmpty: "#183C2D",
+  gridVine: "#295C46",
+  gridSage: "#4C8C68",
+};
+
+function escXml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function formatDate(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 async function ghFetch(endpoint) {
   const headers = {
     Accept: "application/vnd.github+json",
@@ -27,52 +64,248 @@ async function ghFetch(endpoint) {
   return res.json();
 }
 
-/**
- * Escape HTML special characters for safe Markdown/HTML rendering.
- * @param {string} value
- */
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+async function fetchContributionDays() {
+  try {
+    const res = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
+      headers: { "User-Agent": "ghala-profile-sync" },
+    });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const matches = [...html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"/g)];
+    return matches
+      .map((m) => ({ date: m[1], level: Number(m[2]) }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  } catch {
+    return [];
+  }
 }
 
 /**
- * Format an ISO timestamp into a clean short date (e.g. "Dec 6, 2026").
- * @param {string} iso
+ * Render the top seamless forest-green botanical hero + "A little about me" + "My garden of projects" heading.
  */
-function formatDate(iso) {
-  if (!iso) return "—";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+function buildHeaderSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520" role="img" aria-label="Ghala — Computer Science, AI, Creative Development">
+  <defs>
+    <!-- Cute Layered Blush Rose (matching reference style) -->
+    <g id="ref-rose">
+      <path d="M-26,-4 C-28,-22 -8,-30 6,-24 C22,-28 32,-10 26,6 C30,22 10,30 -6,24 C-22,26 -32,12 -26,-4 Z" fill="#F8B6C8"/>
+      <path d="M-19,-3 C-20,-15 -5,-21 5,-17 C16,-19 23,-7 18,4 C20,15 6,21 -5,17 C-16,18 -22,8 -19,-3 Z" fill="#F39BB3" stroke="#FCE0E8" stroke-width="1.6"/>
+      <path d="M-11,-2 C-11,-10 2,-13 8,-7 C14,-1 8,10 -2,9 C-10,8 -11,-1 -4,-4 C2,-7 7,-1 4,4 C1,7 -4,5 -4,1" fill="none" stroke="#FFF1F5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="ref-leaf">
+      <path d="M0,0 C10,-12 26,-10 38,0 C26,10 10,12 0,0 Z" fill="${THEME.vine}"/>
+      <path d="M3,0 L31,0" stroke="#5AA974" stroke-width="1.2" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <style>
+    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .sway { transform-origin: 420px 100px; animation: gentleSway 7s ease-in-out infinite; }
+    @keyframes gentleSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sway { animation: none; } }
+  </style>
+
+  <!-- Seamless Forest Green Canvas (rounded top corners) -->
+  <path d="M24,0 H816 A24,24 0 0 1 840,24 V520 H0 V24 A24,24 0 0 1 24,0 Z" fill="${THEME.canvas}"/>
+
+  <!-- Vine & Rose Garland Weaving Behind/Around "Ghala" -->
+  <g class="sway">
+    <!-- Flowing Sage Vines -->
+    <path d="M72,188 C132,162 178,104 236,78 C294,158 378,202 474,178 C544,160 582,86 646,66 C704,92 742,74 786,52" fill="none" stroke="${THEME.vine}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M124,196 C158,154 176,120 198,94" fill="none" stroke="${THEME.vine}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M674,186 C672,148 682,116 704,88" fill="none" stroke="${THEME.vine}" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Leaves -->
+    <use href="#ref-leaf" transform="translate(116, 178) rotate(-140) scale(0.95)"/>
+    <use href="#ref-leaf" transform="translate(132, 168) rotate(-32) scale(0.9)"/>
+    <use href="#ref-leaf" transform="translate(210, 74) rotate(-25) scale(1.05)"/>
+    <use href="#ref-leaf" transform="translate(342, 66) rotate(-135) scale(0.85)"/>
+    <use href="#ref-leaf" transform="translate(498, 62) rotate(-78) scale(1.05)"/>
+    <use href="#ref-leaf" transform="translate(550, 96) rotate(-18) scale(0.95)"/>
+    <use href="#ref-leaf" transform="translate(684, 152) rotate(-132) scale(1.0)"/>
+    <use href="#ref-leaf" transform="translate(692, 146) rotate(-36) scale(0.95)"/>
+    <use href="#ref-leaf" transform="translate(744, 72) rotate(-142) scale(0.85)"/>
+    <use href="#ref-leaf" transform="translate(758, 66) rotate(-42) scale(0.85)"/>
+
+    <!-- Back Roses -->
+    <use href="#ref-rose" transform="translate(148, 92) scale(1.45)"/>
+    <use href="#ref-rose" transform="translate(680, 84) scale(1.32)"/>
+    <use href="#ref-rose" transform="translate(242, 168) scale(0.82)"/>
+    <use href="#ref-rose" transform="translate(772, 172) scale(0.76)"/>
+  </g>
+
+  <!-- Large Warm Cream "Ghala" Title -->
+  <text x="420" y="152" text-anchor="middle" class="font-main" font-size="108" font-weight="500" letter-spacing="2" fill="${THEME.cream}">Ghala</text>
+
+  <!-- Foreground Overlapping Roses (exactly like reference) -->
+  <g class="sway">
+    <use href="#ref-rose" transform="translate(384, 72) scale(0.88)"/>
+    <use href="#ref-rose" transform="translate(528, 162) scale(0.94)"/>
+  </g>
+
+  <!-- Subtitle -->
+  <text x="420" y="236" text-anchor="middle" class="font-main" font-size="25" font-weight="500" fill="${THEME.cream}">
+    Computer Science · AI · Creative Development
+  </text>
+
+  <!-- Divider 1 -->
+  <line x1="48" y1="278" x2="792" y2="278" stroke="${THEME.divider}" stroke-width="1.5"/>
+
+  <!-- Section: A little about me -->
+  <text x="420" y="330" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
+    A little about me
+  </text>
+  <text x="420" y="372" text-anchor="middle" class="font-main" font-size="21" font-weight="400" fill="${THEME.cream}">
+    Growing ideas into something beautiful through code.
+  </text>
+  <text x="420" y="402" text-anchor="middle" class="font-main" font-size="16" font-weight="400" fill="${THEME.sage}">
+    Effat University · Frontend, Interactive 3D &amp; Software Engineering · “Create with heart ♡”
+  </text>
+
+  <!-- Divider 2 -->
+  <line x1="48" y1="436" x2="792" y2="436" stroke="${THEME.divider}" stroke-width="1.5"/>
+
+  <!-- Section Heading: My garden of projects -->
+  <text x="420" y="492" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
+    My garden of projects
+  </text>
+</svg>`;
 }
 
 /**
- * Build a forest-green / blush-rose themed Shields.io badge URL.
- * @param {string} label
- * @param {string} message
- * @param {string} color
+ * Render one clickable project tile matching the exact rounded pine-green card + pink rosebud icon.
  */
-function badge(label, message, color = "163226") {
-  const safeLabel = encodeURIComponent(label).replace(/-/g, "--");
-  const safeMsg = encodeURIComponent(message).replace(/-/g, "--");
-  return `https://img.shields.io/badge/${safeLabel}-${safeMsg}-${color}?style=for-the-badge&labelColor=0E1F18`;
+function buildProjectCardSvg({ title, subtitle, meta, side }) {
+  const padLeft = side === "left" ? 36 : 12;
+  const padRight = side === "left" ? 12 : 36;
+  const cardW = 420 - padLeft - padRight;
+
+  // Split long titles cleanly across 2 lines if needed
+  const words = title.split(" ");
+  let line1 = title;
+  let line2 = "";
+  if (title.length > 16 && words.length > 1) {
+    const mid = Math.ceil(words.length / 2);
+    line1 = words.slice(0, mid).join(" ");
+    line2 = words.slice(mid).join(" ");
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="${escXml(title)} — ${escXml(subtitle)}">
+  <style>
+    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <!-- Seamless Outer Canvas -->
+  <rect x="0" y="0" width="420" height="220" fill="${THEME.canvas}"/>
+
+  <!-- Lifted Forest Green Card -->
+  <rect x="${padLeft}" y="12" width="${cardW}" height="196" rx="18" fill="${THEME.card}" stroke="${THEME.cardBorder}" stroke-width="1"/>
+
+  <!-- Cute Pink Line-Art Rosebud Icon (top-left, matching reference) -->
+  <g transform="translate(${padLeft + 34}, 48)" fill="none" stroke="${THEME.pink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="-6" r="5"/>
+    <circle cx="-6" cy="-1" r="4.5"/>
+    <circle cx="6" cy="-1" r="4.5"/>
+    <circle cx="-4" cy="5" r="4.2"/>
+    <circle cx="4" cy="5" r="4.2"/>
+    <circle cx="0" cy="0" r="3" fill="${THEME.card}"/>
+    <line x1="0" y1="9" x2="0" y2="22"/>
+    <path d="M0,18 C-7,18 -10,13 -8,11 C-5,11 -2,14 0,18 Z"/>
+    <path d="M0,18 C7,18 10,13 8,11 C5,11 2,14 0,18 Z"/>
+  </g>
+
+  <!-- Card Title -->
+  <text x="${padLeft + 24}" y="114" class="font-main" font-size="25" font-weight="600" fill="${THEME.cream}">${escXml(line1)}</text>
+  ${line2 ? `<text x="${padLeft + 24}" y="144" class="font-main" font-size="25" font-weight="600" fill="${THEME.cream}">${escXml(line2)}</text>` : ""}
+
+  <!-- Subtitle -->
+  <text x="${padLeft + 24}" y="${line2 ? 172 : 148}" class="font-main" font-size="16" font-weight="400" fill="${THEME.sage}">${escXml(subtitle)}</text>
+
+  <!-- Live Auto-Synced Metadata (language + stars) -->
+  <text x="${padLeft + 24}" y="194" class="font-main" font-size="13.5" font-weight="500" fill="${THEME.pink}">${escXml(meta)}</text>
+</svg>`;
 }
 
 /**
- * Replace content between HTML comment markers in README.md.
- * @param {string} content
- * @param {string} marker
- * @param {string} replacement
+ * Render the "Growing every day" live pink-and-emerald contribution mosaic matching Screenshot 2.
  */
+function buildGrowingGardenSvg({ days, totalRepos, totalStars, activeDays }) {
+  const cols = 38;
+  const rows = 7;
+  const cell = 15;
+  const gap = 5;
+  const gridW = cols * (cell + gap) - gap;
+  const startX = Math.round((840 - gridW) / 2);
+  const startY = 92;
+
+  // Map the most recent cols*rows days from real GitHub data
+  const recent = days.slice(-(cols * rows));
+  const rects = [];
+
+  for (let c = 0; c < cols; c++) {
+    for (let r = 0; r < rows; r++) {
+      const idx = c * rows + r;
+      const realDay = recent[idx];
+      const level = realDay ? realDay.level : 0;
+
+      // Subtle botanical floral vine wave across the garden + real live commits illuminated in bright blush pink
+      const wave1 = Math.sin(c * 0.42 + r * 0.55);
+      const wave2 = Math.cos(c * 0.28 - r * 0.72);
+      const isPetal = wave1 + wave2 > 0.78;
+      const isLeaf = !isPetal && wave1 + wave2 > 0.22;
+
+      let fill = THEME.gridEmpty;
+      if (level >= 3) {
+        fill = THEME.pinkLight; // Real high-activity commit day
+      } else if (level >= 1) {
+        fill = THEME.pink; // Real commit day
+      } else if (isPetal) {
+        fill = wave1 > 0.55 ? THEME.pink : THEME.pinkDeep;
+      } else if (isLeaf) {
+        fill = THEME.gridSage;
+      } else if ((c + r) % 3 === 0) {
+        fill = THEME.gridVine;
+      }
+
+      const x = startX + c * (cell + gap);
+      const y = startY + r * (cell + gap);
+      rects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3.5" fill="${fill}"/>`);
+    }
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" role="img" aria-label="Growing every day — Every contribution is a little more growth">
+  <style>
+    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <!-- Seamless Forest Green Canvas (rounded bottom corners) -->
+  <path d="M0,0 H840 V296 A24,24 0 0 1 816,320 H24 A24,24 0 0 1 0,296 Z" fill="${THEME.canvas}"/>
+
+  <!-- Heading -->
+  <text x="420" y="58" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="${THEME.pink}">
+    Growing every day
+  </text>
+
+  <!-- Botanical Contribution Mosaic -->
+  <g>
+    ${rects.join("\n    ")}
+  </g>
+
+  <!-- Caption -->
+  <text x="420" y="268" text-anchor="middle" class="font-main" font-size="18.5" font-weight="400" fill="${THEME.sage}">
+    Every contribution is a little more growth.
+  </text>
+
+  <!-- Live Auto-Synced Stats Line -->
+  <text x="420" y="298" text-anchor="middle" class="font-main" font-size="13.5" font-weight="500" fill="${THEME.pink}" opacity="0.9">
+    ✿ ${totalRepos} public repos · ★ ${totalStars} stars · ${activeDays} active days synced live ✿
+  </text>
+</svg>`;
+}
+
 function replaceSection(content, marker, replacement) {
   const startTag = `<!-- ${marker}:START -->`;
   const endTag = `<!-- ${marker}:END -->`;
@@ -81,31 +314,9 @@ function replaceSection(content, marker, replacement) {
   if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
     throw new Error(`Markers ${startTag} / ${endTag} not found in README.md`);
   }
-  const before = content.slice(0, startIdx + startTag.length);
-  const after = content.slice(endIdx);
-  return `${before}\n${replacement}\n${after}`;
+  return `${content.slice(0, startIdx + startTag.length)}\n${replacement}\n${content.slice(endIdx)}`;
 }
 
-/**
- * Friendly fallback descriptions for known coursework repos that lack a GitHub bio.
- */
-const FALLBACK_DESCRIPTIONS = {
-  "ZoneSense-Labs-ghala-":
-    "Human-supervised building environmental monitoring & HVAC control platform with a 3-floor digital twin.",
-  "Ghala0-0.github.io":
-    "Personal GitHub Pages web space.",
-  CS3081:
-    "Artificial Intelligence coursework and Jupyter Notebook experiments.",
-  CS3081Assignment3:
-    "Artificial Intelligence (CS3081) Assignment 3 notebooks and analysis.",
-  CS3081_AI:
-    "Artificial Intelligence (CS3081) project repository.",
-};
-
-/**
- * Summarize a GitHub public event into a clean one-line Markdown bullet.
- * @param {any} ev
- */
 function formatEvent(ev) {
   const repoName = ev.repo?.name || "";
   const repoUrl = `https://github.com/${repoName}`;
@@ -117,28 +328,25 @@ function formatEvent(ev) {
       const count = ev.payload?.commits?.length || ev.payload?.size || 1;
       return `| ✿ Pushed **${count}** ${count === 1 ? "commit" : "commits"} to [**${shortRepo}**](${repoUrl}) | ${date} |`;
     }
-    case "CreateEvent": {
-      const refType = ev.payload?.ref_type || "repository";
-      return `| ✿ Created ${refType} in [**${shortRepo}**](${repoUrl}) | ${date} |`;
-    }
+    case "CreateEvent":
+      return `| ✿ Created ${ev.payload?.ref_type || "repository"} in [**${shortRepo}**](${repoUrl}) | ${date} |`;
     case "WatchEvent":
       return `| ★ Starred [**${repoName}**](${repoUrl}) | ${date} |`;
     case "PullRequestEvent":
-      return `| ✿ ${ev.payload?.action || "Updated"} pull request in [**${shortRepo}**](${repoUrl}) | ${date} |`;
-    case "IssuesEvent":
-      return `| ✿ ${ev.payload?.action || "Updated"} issue in [**${shortRepo}**](${repoUrl}) | ${date} |`;
-    case "ForkEvent":
-      return `| ✿ Forked [**${repoName}**](${repoUrl}) | ${date} |`;
+      return `| ✿ ${ev.payload?.action || "Updated"} PR in [**${shortRepo}**](${repoUrl}) | ${date} |`;
     default:
       return null;
   }
 }
 
 async function main() {
-  const [user, repos, events] = await Promise.all([
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  const [user, repos, events, contribDays] = await Promise.all([
     ghFetch(`/users/${USERNAME}`),
     ghFetch(`/users/${USERNAME}/repos?sort=pushed&direction=desc&per_page=100&type=owner`),
     ghFetch(`/users/${USERNAME}/events/public?per_page=30`).catch(() => []),
+    fetchContributionDays(),
   ]);
 
   const publicRepos = repos.filter(
@@ -146,84 +354,81 @@ async function main() {
   );
 
   const totalStars = publicRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-  const followers = user.followers ?? 0;
+  const activeDays = contribDays.filter((d) => d.level > 0).length;
 
-  // Compute primary language tally across live repos
-  const langCounts = new Map();
-  for (const r of publicRepos) {
-    if (r.language) {
-      langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
-    }
+  // Match live repos to Ghala's 4 garden cards (and automatically surface brand-new repos!)
+  const findRepo = (pattern) => publicRepos.find((r) => pattern.test(r.name));
+  const zoneSenseRepo = findRepo(/zonesense/i);
+  const aiRepo = findRepo(/cs3081/i);
+  const pagesRepo = findRepo(/github\.io/i);
+  const newestOtherRepo = publicRepos.find(
+    (r) => r !== zoneSenseRepo && r !== aiRepo && r !== pagesRepo
+  );
+
+  const cards = [
+    {
+      file: "card-1.svg",
+      side: "left",
+      title: "RoseForge",
+      subtitle: "3D Studio & Portfolio",
+      meta: `Three.js · WebGL · Next.js`,
+      href: pagesRepo ? pagesRepo.html_url : `https://github.com/${USERNAME}`,
+    },
+    {
+      file: "card-2.svg",
+      side: "right",
+      title: "ZoneSense Lab",
+      subtitle: "Digital Twin & HVAC",
+      meta: `${zoneSenseRepo?.language || "Python"} · ★ ${zoneSenseRepo?.stargazers_count ?? 0} · Live ↗`,
+      href: zoneSenseRepo?.homepage || zoneSenseRepo?.html_url || "https://zone-sense-labs-ghala.vercel.app",
+    },
+    {
+      file: "card-3.svg",
+      side: "left",
+      title: "Artificial Intelligence",
+      subtitle: "AI & CS3081 Projects",
+      meta: `${aiRepo?.language || "Jupyter Notebook"} · ★ ${aiRepo?.stargazers_count ?? 0}`,
+      href: aiRepo ? aiRepo.html_url : `https://github.com/${USERNAME}?tab=repositories`,
+    },
+    {
+      file: "card-4.svg",
+      side: "right",
+      title: newestOtherRepo ? newestOtherRepo.name : "HabitFlow",
+      subtitle: newestOtherRepo?.description ? newestOtherRepo.description.slice(0, 28) : "Personal Projects & Labs",
+      meta: newestOtherRepo
+        ? `${newestOtherRepo.language || "Repository"} · ★ ${newestOtherRepo.stargazers_count ?? 0}`
+        : `PHP 8.2 · MySQL · Chart.js`,
+      href: newestOtherRepo ? newestOtherRepo.html_url : `https://github.com/${USERNAME}?tab=repositories`,
+    },
+  ];
+
+  // Write generated seamless forest-green graphics
+  fs.writeFileSync(path.join(OUT_DIR, "header-about.svg"), buildHeaderSvg(), "utf8");
+  for (const card of cards) {
+    fs.writeFileSync(path.join(OUT_DIR, card.file), buildProjectCardSvg(card), "utf8");
   }
-  const topLanguage =
-    [...langCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "Python";
+  fs.writeFileSync(
+    path.join(OUT_DIR, "growing-garden.svg"),
+    buildGrowingGardenSvg({
+      days: contribDays,
+      totalRepos: user.public_repos ?? publicRepos.length,
+      totalStars,
+      activeDays,
+    }),
+    "utf8"
+  );
 
-  // 1. Live Metrics Strip (auto-updates stars, repos, followers, top language)
-  const metricsBlock = [
+  // Build seamless visual garden HTML block (zero vertical gaps between top, 2x2 clickable cards, and bottom)
+  const gardenBlock = [
     `<div align="center">`,
-    `  <a href="https://github.com/${USERNAME}?tab=repositories">`,
-    `    <img src="${badge("Public Repos", String(user.public_repos ?? publicRepos.length), "1A3A2D")}" alt="Public Repositories" />`,
-    `  </a>`,
-    `  &nbsp;`,
-    `  <a href="https://github.com/${USERNAME}?tab=repositories">`,
-    `    <img src="${badge("Stars Earned", String(totalStars), "C8637D")}" alt="Total Stars Earned" />`,
-    `  </a>`,
-    `  &nbsp;`,
-    `  <a href="https://github.com/${USERNAME}?tab=followers">`,
-    `    <img src="${badge("Followers", String(followers), "1A3A2D")}" alt="Followers" />`,
-    `  </a>`,
-    `  &nbsp;`,
-    `  <a href="https://github.com/${USERNAME}?tab=repositories">`,
-    `    <img src="${badge("Top Language", topLanguage, "1A3A2D")}" alt="Top Language" />`,
-    `  </a>`,
-    `  &nbsp;`,
-    `  <a href="https://zone-sense-labs-ghala.vercel.app">`,
-    `    <img src="${badge("ZoneSense Lab", "Live Demo ↗", "B8925A")}" alt="ZoneSense Lab Live Demo" />`,
-    `  </a>`,
+    `  <img src="./assets/generated/header-about.svg" alt="Ghala — Computer Science, AI, Creative Development" width="100%" /><br />`,
+    `  <a href="${cards[0].href}"><img src="./assets/generated/card-1.svg" alt="${cards[0].title}" width="50%" /></a><a href="${cards[1].href}"><img src="./assets/generated/card-2.svg" alt="${cards[1].title}" width="50%" /></a><br />`,
+    `  <a href="${cards[2].href}"><img src="./assets/generated/card-3.svg" alt="${cards[2].title}" width="50%" /></a><a href="${cards[3].href}"><img src="./assets/generated/card-4.svg" alt="${cards[3].title}" width="50%" /></a><br />`,
+    `  <img src="./assets/generated/growing-garden.svg" alt="Growing every day — Live contribution garden" width="100%" />`,
     `</div>`,
   ].join("\n");
 
-  // 2. Live 2-Column Repositories Grid (top 6 most recently pushed) + expandable full directory
-  const featuredRepos = publicRepos.slice(0, 6);
-  const rows = [];
-  for (let i = 0; i < featuredRepos.length; i += 2) {
-    const pair = featuredRepos.slice(i, i + 2);
-    const cells = pair.map((repo) => {
-      const name = escapeHtml(repo.name);
-      const url = escapeHtml(repo.html_url);
-      const rawDesc =
-        (repo.description && repo.description.trim()) ||
-        FALLBACK_DESCRIPTIONS[repo.name] ||
-        "Repository on GitHub — explore source code and commits.";
-      const desc = escapeHtml(rawDesc);
-      const lang = repo.language ? `<code>${escapeHtml(repo.language)}</code>` : `<code>Repository</code>`;
-      const updated = formatDate(repo.pushed_at || repo.updated_at);
-      const liveLink =
-        repo.homepage && repo.homepage.trim().startsWith("http")
-          ? ` &nbsp;·&nbsp; <a href="${escapeHtml(repo.homepage.trim())}"><b>Live Demo ↗</b></a>`
-          : "";
-      const starsBadge = `★ ${repo.stargazers_count || 0}`;
-
-      return [
-        `    <td width="50%" valign="top">`,
-        `      <br />`,
-        `      &nbsp; ✿ &nbsp; <a href="${url}"><b>${name}</b></a>${liveLink}`,
-        `      <br /><br />`,
-        `      <sub>${desc}</sub>`,
-        `      <br /><br />`,
-        `      ${lang} &nbsp;·&nbsp; <sub>${starsBadge}</sub> &nbsp;·&nbsp; <sub>Updated ${updated}</sub>`,
-        `      <br /><br />`,
-        `    </td>`,
-      ].join("\n");
-    });
-
-    if (cells.length === 1) {
-      cells.push(`    <td width="50%" valign="top"></td>`);
-    }
-
-    rows.push(`  <tr>\n${cells.join("\n")}\n  </tr>`);
-  }
-
+  // Build interactive all-repos directory + recent activity feed
   const allRepoRows = publicRepos.map((repo) => {
     const lang = repo.language || "—";
     const stars = repo.stargazers_count || 0;
@@ -235,55 +440,6 @@ async function main() {
     return `| [**${repo.name}**](${repo.html_url})${live} | \`${lang}\` | ★ ${stars} | ${updated} |`;
   });
 
-  const extraDirectory =
-    publicRepos.length > 0
-      ? [
-          ``,
-          `<details>`,
-          `  <summary><b>Browse Complete Repository Index (${publicRepos.length} live repos)</b></summary>`,
-          `  <br />`,
-          ``,
-          `| Repository | Language | Stars | Last Push |`,
-          `| :--- | :---: | :---: | :---: |`,
-          ...allRepoRows,
-          ``,
-          `</details>`,
-        ].join("\n")
-      : "";
-
-  const reposBlock =
-    rows.length > 0
-      ? [
-          `<table>`,
-          ...rows,
-          `</table>`,
-          extraDirectory,
-          ``,
-          `<div align="right"><sub>Auto-synced from GitHub API every 4 hours · New repos, pushes, and stars appear automatically.</sub></div>`,
-        ].join("\n")
-      : `_No public repositories yet — new pushes will appear here automatically._`;
-
-  // 3. Live Language Breakdown Table
-  const totalTaggedRepos = [...langCounts.values()].reduce((a, b) => a + b, 0);
-  const langRows = [...langCounts.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .map(([lang, count]) => {
-      const pct = totalTaggedRepos > 0 ? Math.round((count / totalTaggedRepos) * 100) : 0;
-      const filled = Math.max(1, Math.round(pct / 5));
-      const bar = "█".repeat(filled) + "░".repeat(Math.max(0, 20 - filled));
-      return `| **${lang}** | \`${bar}\` | ${pct}% (${count} ${count === 1 ? "repo" : "repos"}) |`;
-    });
-
-  const langsBlock =
-    langRows.length > 0
-      ? [
-          `| Language | Distribution | Share |`,
-          `| :--- | :--- | :---: |`,
-          ...langRows,
-        ].join("\n")
-      : `_Languages will appear automatically as repositories are pushed._`;
-
-  // 4. Interactive Live Recent Activity Feed
   const activityLines = [];
   const seen = new Set();
   for (const ev of Array.isArray(events) ? events : []) {
@@ -295,33 +451,39 @@ async function main() {
     if (activityLines.length >= 6) break;
   }
 
-  const activityBlock =
+  const directoryBlock = [
+    `<details>`,
+    `  <summary><b>✿ Explore All Live Repositories (${publicRepos.length})</b></summary>`,
+    `  <br />`,
+    ``,
+    `| Repository | Language | Stars | Last Push |`,
+    `| :--- | :---: | :---: | :---: |`,
+    ...allRepoRows,
+    ``,
+    `</details>`,
+    ``,
+    `<details>`,
+    `  <summary><b>✿ Recent Garden Activity (Auto-Synced)</b></summary>`,
+    `  <br />`,
+    ``,
     activityLines.length > 0
-      ? [
-          `<details open>`,
-          `  <summary><b>Recent Garden Activity (Live GitHub Feed)</b></summary>`,
-          `  <br />`,
-          ``,
-          `| Event | Date |`,
-          `| :--- | :---: |`,
-          ...activityLines,
-          ``,
-          `</details>`,
-        ].join("\n")
-      : `_Recent pushes, stars, and new repositories will appear here automatically._`;
+      ? `| Event | Date |\n| :--- | :---: |\n${activityLines.join("\n")}`
+      : `_Recent pushes, stars, and new repositories appear here automatically._`,
+    ``,
+    `</details>`,
+  ].join("\n");
 
   const original = fs.readFileSync(README_PATH, "utf8");
-  let updated = replaceSection(original, "AUTO-METRICS", metricsBlock);
-  updated = replaceSection(updated, "AUTO-REPOS", reposBlock);
-  updated = replaceSection(updated, "AUTO-LANGS", langsBlock);
-  updated = replaceSection(updated, "AUTO-ACTIVITY", activityBlock);
+  let updated = replaceSection(original, "AUTO-GARDEN", gardenBlock);
+  updated = replaceSection(updated, "AUTO-DIRECTORY", directoryBlock);
 
   if (updated !== original) {
     fs.writeFileSync(README_PATH, updated, "utf8");
-    console.log(`Updated README.md with ${publicRepos.length} live repos and ${activityLines.length} recent events for ${USERNAME}.`);
-  } else {
-    console.log("README.md is already up to date.");
   }
+
+  console.log(
+    `Generated seamless floral garden for ${USERNAME}: ${publicRepos.length} live repos, ${totalStars} stars, ${activeDays} active contribution days.`
+  );
 }
 
 main().catch((err) => {

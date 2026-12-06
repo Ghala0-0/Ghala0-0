@@ -2,7 +2,7 @@ name: Sync Floral GitHub Profile
 
 on:
   schedule:
-    # Automatically refresh every 4 hours so new repos, pushes, and stars appear automatically
+    # Automatically refresh every 4 hours so new repos, stars, and contributions update automatically
     - cron: "0 */4 * * *"
   workflow_dispatch:
   push:
@@ -24,20 +24,20 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Sync live repositories, stars, languages, and activity
+      - name: Regenerate seamless floral garden from live GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: Ghala0-0
         run: node scripts/update-profile.mjs
 
-      - name: Commit updated README if changed
+      - name: Commit updated profile if changed
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet README.md assets/generated/; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "chore: auto-sync live repositories, stars, and activity"
+          git add README.md assets/generated/
+          git commit -m "chore: auto-sync floral garden, live repos, stars, and contributions"
           git push

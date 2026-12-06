@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520" role="img" aria-label="Ghala — Computer Science, AI, Creative Development">
+  <defs>
+    <!-- Cute Layered Blush Rose (matching reference style) -->
+    <g id="ref-rose">
+      <path d="M-26,-4 C-28,-22 -8,-30 6,-24 C22,-28 32,-10 26,6 C30,22 10,30 -6,24 C-22,26 -32,12 -26,-4 Z" fill="#F8B6C8"/>
+      <path d="M-19,-3 C-20,-15 -5,-21 5,-17 C16,-19 23,-7 18,4 C20,15 6,21 -5,17 C-16,18 -22,8 -19,-3 Z" fill="#F39BB3" stroke="#FCE0E8" stroke-width="1.6"/>
+      <path d="M-11,-2 C-11,-10 2,-13 8,-7 C14,-1 8,10 -2,9 C-10,8 -11,-1 -4,-4 C2,-7 7,-1 4,4 C1,7 -4,5 -4,1" fill="none" stroke="#FFF1F5" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="ref-leaf">
+      <path d="M0,0 C10,-12 26,-10 38,0 C26,10 10,12 0,0 Z" fill="#7EC892"/>
+      <path d="M3,0 L31,0" stroke="#5AA974" stroke-width="1.2" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <style>
+    .font-main { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .sway { transform-origin: 420px 100px; animation: gentleSway 7s ease-in-out infinite; }
+    @keyframes gentleSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sway { animation: none; } }
+  </style>
+
+  <!-- Seamless Forest Green Canvas (rounded top corners) -->
+  <path d="M24,0 H816 A24,24 0 0 1 840,24 V520 H0 V24 A24,24 0 0 1 24,0 Z" fill="#113224"/>
+
+  <!-- Vine & Rose Garland Weaving Behind/Around "Ghala" -->
+  <g class="sway">
+    <!-- Flowing Sage Vines -->
+    <path d="M72,188 C132,162 178,104 236,78 C294,158 378,202 474,178 C544,160 582,86 646,66 C704,92 742,74 786,52" fill="none" stroke="#7EC892" stroke-width="4" stroke-linecap="round"/>
+    <path d="M124,196 C158,154 176,120 198,94" fill="none" stroke="#7EC892" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M674,186 C672,148 682,116 704,88" fill="none" stroke="#7EC892" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Leaves -->
+    <use href="#ref-leaf" transform="translate(116, 178) rotate(-140) scale(0.95)"/>
+    <use href="#ref-leaf" transform="translate(132, 168) rotate(-32) scale(0.9)"/>
+    <use href="#ref-leaf" transform="translate(210, 74) rotate(-25) scale(1.05)"/>
+    <use href="#ref-leaf" transform="translate(342, 66) rotate(-135) scale(0.85)"/>
+    <use href="#ref-leaf" transform="translate(498, 62) rotate(-78) scale(1.05)"/>
+    <use href="#ref-leaf" transform="translate(550, 96) rotate(-18) scale(0.95)"/>
+    <use href="#ref-leaf" transform="translate(684, 152) rotate(-132) scale(1.0)"/>
+    <use href="#ref-leaf" transform="translate(692, 146) rotate(-36) scale(0.95)"/>
+    <use href="#ref-leaf" transform="translate(744, 72) rotate(-142) scale(0.85)"/>
+    <use href="#ref-leaf" transform="translate(758, 66) rotate(-42) scale(0.85)"/>
+
+    <!-- Back Roses -->
+    <use href="#ref-rose" transform="translate(148, 92) scale(1.45)"/>
+    <use href="#ref-rose" transform="translate(680, 84) scale(1.32)"/>
+    <use href="#ref-rose" transform="translate(242, 168) scale(0.82)"/>
+    <use href="#ref-rose" transform="translate(772, 172) scale(0.76)"/>
+  </g>
+
+  <!-- Large Warm Cream "Ghala" Title -->
+  <text x="420" y="152" text-anchor="middle" class="font-main" font-size="108" font-weight="500" letter-spacing="2" fill="#F5EFE6">Ghala</text>
+
+  <!-- Foreground Overlapping Roses (exactly like reference) -->
+  <g class="sway">
+    <use href="#ref-rose" transform="translate(384, 72) scale(0.88)"/>
+    <use href="#ref-rose" transform="translate(528, 162) scale(0.94)"/>
+  </g>
+
+  <!-- Subtitle -->
+  <text x="420" y="236" text-anchor="middle" class="font-main" font-size="25" font-weight="500" fill="#F5EFE6">
+    Computer Science · AI · Creative Development
+  </text>
+
+  <!-- Divider 1 -->
+  <line x1="48" y1="278" x2="792" y2="278" stroke="#285541" stroke-width="1.5"/>
+
+  <!-- Section: A little about me -->
+  <text x="420" y="330" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="#F4A7B9">
+    A little about me
+  </text>
+  <text x="420" y="372" text-anchor="middle" class="font-main" font-size="21" font-weight="400" fill="#F5EFE6">
+    Growing ideas into something beautiful through code.
+  </text>
+  <text x="420" y="402" text-anchor="middle" class="font-main" font-size="16" font-weight="400" fill="#8CB89F">
+    Effat University · Frontend, Interactive 3D &amp; Software Engineering · “Create with heart ♡”
+  </text>
+
+  <!-- Divider 2 -->
+  <line x1="48" y1="436" x2="792" y2="436" stroke="#285541" stroke-width="1.5"/>
+
+  <!-- Section Heading: My garden of projects -->
+  <text x="420" y="492" text-anchor="middle" class="font-main" font-size="34" font-weight="700" fill="#F4A7B9">
+    My garden of projects
+  </text>
+</svg>
