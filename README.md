@@ -16,8 +16,8 @@
 
 | Repository | Language | Stars | Last Push |
 | :--- | :---: | :---: | :---: |
+| [**ZoneSense-Labs-ghala-**](https://github.com/Ghala0-0/ZoneSense-Labs-ghala-) · [Live ↗](https://zone-sense-labs-ghala.vercel.app) | `Python` | ★ 0 | Dec 8, 2026 |
 | [**sea-lantern**](https://github.com/Ghala0-0/sea-lantern) | `TypeScript` | ★ 0 | Dec 6, 2026 |
-| [**ZoneSense-Labs-ghala-**](https://github.com/Ghala0-0/ZoneSense-Labs-ghala-) · [Live ↗](https://zone-sense-labs-ghala.vercel.app) | `Python` | ★ 0 | Nov 28, 2026 |
 | [**HabitFlow**](https://github.com/Ghala0-0/HabitFlow) | `PHP` | ★ 0 | Nov 28, 2026 |
 | [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | `Jupyter Notebook` | ★ 0 | Nov 8, 2026 |
 | [**CS3081**](https://github.com/Ghala0-0/CS3081) | `Jupyter Notebook` | ★ 0 | Nov 4, 2026 |
