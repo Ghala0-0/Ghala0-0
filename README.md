@@ -33,7 +33,6 @@
 | Event | Date |
 | :--- | :---: |
 | ✿ Pushed **1** commit to [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | Nov 8, 2026 |
-| ✿ Created branch in [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | Nov 8, 2026 |
 
 </details>
 <!-- AUTO-DIRECTORY:END -->
