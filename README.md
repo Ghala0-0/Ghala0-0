@@ -11,12 +11,13 @@
 
 <!-- AUTO-DIRECTORY:START -->
 <details>
-  <summary><b>✿ Explore All Live Repositories (7)</b></summary>
+  <summary><b>✿ Explore All Live Repositories (8)</b></summary>
   <br />
 
 | Repository | Language | Stars | Last Push |
 | :--- | :---: | :---: | :---: |
-| [**ZoneSense-Labs-ghala-**](https://github.com/Ghala0-0/ZoneSense-Labs-ghala-) · [Live ↗](https://zone-sense-labs-ghala.vercel.app) | `Python` | ★ 0 | Dec 8, 2026 |
+| [**ZoneSense-Labs-ghala-**](https://github.com/Ghala0-0/ZoneSense-Labs-ghala-) · [Live ↗](https://zone-sense-labs-ghala.vercel.app) | `Python` | ★ 0 | Dec 9, 2026 |
+| [**zonesense-ai**](https://github.com/Ghala0-0/zonesense-ai) · [Live ↗](https://zonesense-ai.vercel.app) | `Python` | ★ 0 | Dec 9, 2026 |
 | [**sea-lantern**](https://github.com/Ghala0-0/sea-lantern) | `TypeScript` | ★ 0 | Dec 6, 2026 |
 | [**HabitFlow**](https://github.com/Ghala0-0/HabitFlow) | `PHP` | ★ 0 | Nov 28, 2026 |
 | [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | `Jupyter Notebook` | ★ 0 | Nov 8, 2026 |
@@ -30,9 +31,7 @@
   <summary><b>✿ Recent Garden Activity (Auto-Synced)</b></summary>
   <br />
 
-| Event | Date |
-| :--- | :---: |
-| ✿ Pushed **1** commit to [**CS3081Assignment3**](https://github.com/Ghala0-0/CS3081Assignment3) | Nov 8, 2026 |
+_Recent pushes, stars, and new repositories appear here automatically._
 
 </details>
 <!-- AUTO-DIRECTORY:END -->
